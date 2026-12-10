@@ -1,0 +1,11 @@
+{
+  "name": "@pstephenwille/go-game-engine",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The rules of Go, for the browser and the server",
+  "license": "UNLICENSED",
+  "packageManager": "pnpm@12.11.2",
+  "devDependencies": {
+    "@pstephenwille/go-game-domain": "0.1.0"
+  }
+}
