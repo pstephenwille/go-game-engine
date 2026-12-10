@@ -1,0 +1,56 @@
+import gameplayProblem from "@pstephenwille/go-game-domain/contracts/gameplay/schemas/gameplay-problem.schema.json";
+import { type GameRecord, loadEngine } from "@pstephenwille/go-game-engine";
+import { describe, expect, test } from "vitest";
+import corruptGameRecords from "../test-cases/corrupt-game-records.json";
+import placements from "../test-cases/placements.json";
+
+const domainFixtures = import.meta.glob<GameRecord>(
+  "../node_modules/@pstephenwille/go-game-domain/fixtures/game-record/*.json",
+  { eager: true, import: "default" },
+);
+const engine = await loadEngine();
+
+describe("a Placement", () => {
+  test.each(placements)("$name: $problem", ({ gameRecord, point, problem }) => {
+    expect(engine.checkPlacement(gameRecord as GameRecord, point) ?? null).toBe(
+      problem,
+    );
+  });
+});
+
+describe("a corrupt Game Record is an error", () => {
+  test.each(corruptGameRecords)("$name", ({ gameRecord, error }) => {
+    const checkNextPlacement = () =>
+      engine.checkPlacement(gameRecord as GameRecord, { column: 1, row: 1 });
+    expect(checkNextPlacement).toThrow(error);
+  });
+});
+
+test("every problem code is one the contract defines", () => {
+  const reportedCodes = placements
+    .map(({ gameRecord, point }) =>
+      engine.checkPlacement(gameRecord as GameRecord, point),
+    )
+    .filter((code) => code !== undefined);
+  expect(new Set(reportedCodes).size).toBe(2);
+  expect(gameplayProblem.properties.code.enum).toEqual(
+    expect.arrayContaining(reportedCodes),
+  );
+});
+
+test("there are domain fixtures to replay", () => {
+  expect(Object.keys(domainFixtures)).not.toHaveLength(0);
+});
+
+test.each(Object.entries(domainFixtures))(
+  "every Placement in %s is legal",
+  (_, gameRecord) => {
+    gameRecord.moves.forEach(({ point }, index) => {
+      const recordSoFar = {
+        ...gameRecord,
+        moves: gameRecord.moves.slice(0, index),
+      };
+      expect(engine.checkPlacement(recordSoFar, point)).toBeUndefined();
+    });
+  },
+);

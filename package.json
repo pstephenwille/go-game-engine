@@ -1,11 +1,40 @@
 {
   "name": "@pstephenwille/go-game-engine",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0",
   "description": "The rules of Go, for the browser and the server",
   "license": "UNLICENSED",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pstephenwille/go-game-engine.git"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "node": "./dist/node.js",
+      "default": "./dist/browser.js"
+    }
+  },
+  "scripts": {
+    "check": "biome check . && cargo fmt --check && cargo clippy --locked --all-targets",
+    "build": "rm -rf dist && wasm-pack build --release --target web --no-pack --out-dir dist/wasm && rm -f dist/wasm/.gitignore && tsc",
+    "test": "cargo test --locked && pnpm build && pnpm test:package",
+    "test:package": "scripts/pack-for-tests.sh && tsc -p package-tests && vitest run"
+  },
   "packageManager": "pnpm@12.11.2",
   "devDependencies": {
-    "@pstephenwille/go-game-domain": "0.1.0"
+    "@biomejs/biome": "2.6.10",
+    "@pstephenwille/go-game-domain": "0.1.0",
+    "@types/node": "26.6.11",
+    "@vitest/browser-playwright": "5.1.2",
+    "playwright": "1.65.2",
+    "typescript": "7.0.2",
+    "vite": "8.4.2",
+    "vitest": "5.1.2"
   }
 }

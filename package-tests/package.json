@@ -1,0 +1,5 @@
+{
+  "name": "package-tests",
+  "private": true,
+  "type": "module"
+}

@@ -1,0 +1,39 @@
+name: Publish
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency: publish
+
+jobs:
+  check:
+    uses: ./.github/workflows/check.yml
+
+  publish:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: package
+      - name: Publish the tested package if its version is new
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          npm config set --location=user '//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}'
+          package="$(jq -r '.name + "@" + .version' package.json)"
+          if output="$(npm view "$package" version 2>&1)" && [ -n "$output" ]; then
+            echo "$package is already published."
+          elif [ -z "$output" ] || grep -q E404 <<< "$output"; then
+            npm publish ./go-game-engine.tgz
+          else
+            echo "$output" >&2
+            exit 1
+          fi

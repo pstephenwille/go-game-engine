@@ -1,0 +1,111 @@
+# Spec Delta
+
+## Purpose
+
+Decides whether a Placement is legal in a game, with the same answer in the browser and on the server.
+
+## ADDED Requirements
+
+### Requirement: Accept a legal Placement
+
+A Placement SHALL be legal when its Point is on the board and empty.
+
+#### Scenario: First Placement
+
+- **WHEN** a Game Record has no moves and the Placement is at column 5, row 5
+- **THEN** it is legal
+
+#### Scenario: Empty Point beside a stone
+
+- **WHEN** there is a stone at column 5, row 5 and the Placement is at column 6, row 5
+- **THEN** it is legal
+
+#### Scenario: Corners
+
+- **WHEN** a Game Record has no moves and the Placement is at any corner, such as column 1, row 9
+- **THEN** it is legal
+
+### Requirement: Reject a Placement off the board
+
+A Placement whose Point is not on the board SHALL be reported as `point-off-board`.
+
+#### Scenario: Just past an edge
+
+- **WHEN** the board size is 9 and the Placement is at column 10, row 5 or column 5, row 10
+- **THEN** it is reported as `point-off-board`
+
+#### Scenario: Before the first line
+
+- **WHEN** the Placement is at column 0, row 5
+- **THEN** it is reported as `point-off-board`
+
+#### Scenario: Very large number
+
+- **WHEN** the Placement is at column 1,000,000,000,000, row 5
+- **THEN** it is reported as `point-off-board`
+
+#### Scenario: Between lines
+
+- **WHEN** the Placement is at column 1.5, row 5
+- **THEN** it is reported as `point-off-board`
+
+#### Scenario: Board size comes from the Game Record
+
+- **WHEN** a test's Game Record has board size 3 and the Placement is at column 4, row 1
+- **THEN** it is reported as `point-off-board`
+
+### Requirement: Reject a Placement on a stone
+
+A Placement on a Point that already has a stone SHALL be reported as `point-occupied`, whichever color the stone is.
+
+#### Scenario: Occupied Point
+
+- **WHEN** there is a stone at column 5, row 5 and the Placement is there too
+- **THEN** it is reported as `point-occupied`
+
+#### Scenario: Column and row are not confused
+
+- **WHEN** there is a stone at column 3, row 7 and the Placement is at column 7, row 3
+- **THEN** it is legal
+
+### Requirement: Use the contract's problem codes
+
+Every code the engine reports SHALL be one the installed domain package's Gameplay Problem defines.
+
+#### Scenario: Codes match the contract
+
+- **WHEN** the engine's codes are compared with the Gameplay Problem schema
+- **THEN** the schema contains each of them
+
+### Requirement: Refuse a corrupt Game Record
+
+When a Game Record cannot be replayed, the check SHALL fail with an error naming the problem, rather than report the new Placement as illegal.
+
+#### Scenario: Two stones on one Point
+
+- **WHEN** a Game Record places two stones on the same Point
+- **THEN** the check fails with an error naming the move number
+
+#### Scenario: Recorded Placement off the board
+
+- **WHEN** a Game Record of board size 9 contains a Placement at column 10
+- **THEN** the check fails with an error naming the move number
+
+#### Scenario: Unknown kind of move
+
+- **WHEN** a Game Record contains a kind of move the engine does not know
+- **THEN** the check fails with an error naming it
+
+### Requirement: Give the same answer everywhere
+
+The published package SHALL give the same answers in Node and in a browser as the Rust code does.
+
+#### Scenario: Domain fixtures
+
+- **WHEN** each Game Record fixture in the installed domain package is replayed in Rust, in Node and in a browser
+- **THEN** every one of its Placements is legal at the moment it was made
+
+#### Scenario: Rejected Placements
+
+- **WHEN** the same illegal Placements are checked in Rust, in Node and in a browser
+- **THEN** each is reported with the same code

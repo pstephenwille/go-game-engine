@@ -1,0 +1,59 @@
+[
+  {
+    "name": "two stones on one Point",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "placement",
+          "moveNumber": 1,
+          "color": "black",
+          "point": {
+            "column": 5,
+            "row": 5
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 2,
+          "color": "white",
+          "point": {
+            "column": 5,
+            "row": 5
+          }
+        }
+      ]
+    },
+    "error": "move 2"
+  },
+  {
+    "name": "recorded Placement off the board",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "placement",
+          "moveNumber": 1,
+          "color": "black",
+          "point": {
+            "column": 10,
+            "row": 5
+          }
+        }
+      ]
+    },
+    "error": "move 1"
+  },
+  {
+    "name": "unknown kind of move",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "teleport"
+        }
+      ]
+    },
+    "error": "teleport"
+  }
+]

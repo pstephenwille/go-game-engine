@@ -1,11 +1,17 @@
 # go-game-engine
 
-Checks the rules of Go for the Gameplay context. It will be one Rust crate, built to WebAssembly so the browser and the server run the same rules.
+Checks the rules of Go for the Gameplay context. One Rust crate, built to WebAssembly and published as `@pstephenwille/go-game-engine`, so the browser and the server run the same rules.
 
 ## Setup
 
 - Once per clone: `claude plugin install core@go-game-org-ai --scope project`
 - `pnpm install`. GitHub Packages needs a classic token with `read:packages` in `~/.npmrc`.
+- Rust (`rustup`), wasm-pack and, once, `pnpm exec playwright install chromium --only-shell`.
+
+## Commands
+
+- Lint: `pnpm check`
+- Test: `pnpm test` runs the Rust tests, then tests the packed package in Node and Chromium. `cargo test` alone is quicker while working on a rule.
 
 ## Domain
 
@@ -13,5 +19,7 @@ Terms, decisions and contracts come from `@pstephenwille/go-game-domain`. For a 
 
 ## Boundaries
 
+- Placement cases go in `test-cases/`, which the Rust and package tests share.
+- `npm/` holds the loaders and public types. Changing what they export changes a contract: raise the `version` in `package.json`, since a merge to `main` publishes only new versions.
 - Rules only: no network, storage or clock.
 - A domain change goes through a pull request to `go-game-domain`, then a version upgrade here.

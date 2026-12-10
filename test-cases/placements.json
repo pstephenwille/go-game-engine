@@ -1,0 +1,255 @@
+[
+  {
+    "name": "first Placement",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": []
+    },
+    "point": {
+      "column": 5,
+      "row": 5
+    },
+    "problem": null
+  },
+  {
+    "name": "empty Point beside a stone",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "placement",
+          "moveNumber": 1,
+          "color": "black",
+          "point": {
+            "column": 5,
+            "row": 5
+          }
+        }
+      ]
+    },
+    "point": {
+      "column": 6,
+      "row": 5
+    },
+    "problem": null
+  },
+  {
+    "name": "corner at column 1, row 1",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": []
+    },
+    "point": {
+      "column": 1,
+      "row": 1
+    },
+    "problem": null
+  },
+  {
+    "name": "corner at column 1, row 9",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": []
+    },
+    "point": {
+      "column": 1,
+      "row": 9
+    },
+    "problem": null
+  },
+  {
+    "name": "corner at column 9, row 1",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": []
+    },
+    "point": {
+      "column": 9,
+      "row": 1
+    },
+    "problem": null
+  },
+  {
+    "name": "corner at column 9, row 9",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": []
+    },
+    "point": {
+      "column": 9,
+      "row": 9
+    },
+    "problem": null
+  },
+  {
+    "name": "past the right edge",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": []
+    },
+    "point": {
+      "column": 10,
+      "row": 5
+    },
+    "problem": "point-off-board"
+  },
+  {
+    "name": "past the bottom edge",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": []
+    },
+    "point": {
+      "column": 5,
+      "row": 10
+    },
+    "problem": "point-off-board"
+  },
+  {
+    "name": "column before the first line",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": []
+    },
+    "point": {
+      "column": 0,
+      "row": 5
+    },
+    "problem": "point-off-board"
+  },
+  {
+    "name": "row before the first line",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": []
+    },
+    "point": {
+      "column": 5,
+      "row": 0
+    },
+    "problem": "point-off-board"
+  },
+  {
+    "name": "negative column",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": []
+    },
+    "point": {
+      "column": -1,
+      "row": 5
+    },
+    "problem": "point-off-board"
+  },
+  {
+    "name": "very large column",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": []
+    },
+    "point": {
+      "column": 1000000000000,
+      "row": 5
+    },
+    "problem": "point-off-board"
+  },
+  {
+    "name": "between lines",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": []
+    },
+    "point": {
+      "column": 1.5,
+      "row": 5
+    },
+    "problem": "point-off-board"
+  },
+  {
+    "name": "past the edge of a smaller board",
+    "gameRecord": {
+      "boardSize": 3,
+      "moves": []
+    },
+    "point": {
+      "column": 4,
+      "row": 1
+    },
+    "problem": "point-off-board"
+  },
+  {
+    "name": "on a black stone",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "placement",
+          "moveNumber": 1,
+          "color": "black",
+          "point": {
+            "column": 5,
+            "row": 5
+          }
+        }
+      ]
+    },
+    "point": {
+      "column": 5,
+      "row": 5
+    },
+    "problem": "point-occupied"
+  },
+  {
+    "name": "on a white stone",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "placement",
+          "moveNumber": 1,
+          "color": "black",
+          "point": {
+            "column": 5,
+            "row": 5
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 2,
+          "color": "white",
+          "point": {
+            "column": 3,
+            "row": 3
+          }
+        }
+      ]
+    },
+    "point": {
+      "column": 3,
+      "row": 3
+    },
+    "problem": "point-occupied"
+  },
+  {
+    "name": "column and row swapped",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "placement",
+          "moveNumber": 1,
+          "color": "black",
+          "point": {
+            "column": 3,
+            "row": 7
+          }
+        }
+      ]
+    },
+    "point": {
+      "column": 7,
+      "row": 3
+    },
+    "problem": null
+  }
+]
