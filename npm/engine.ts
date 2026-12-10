@@ -1,4 +1,4 @@
-import { checkPlacement } from "./wasm/go_game_engine.js";
+import { checkPlacement, stonesOnBoard } from "./wasm/go_game_engine.js";
 
 export interface Point {
   column: number;
@@ -16,16 +16,26 @@ export interface GameRecord {
   moves: readonly Placement[];
 }
 
-export type PlacementProblem = "point-off-board" | "point-occupied";
+export interface Stone {
+  color: "black" | "white";
+  point: Point;
+}
+
+export type PlacementProblem =
+  | "point-off-board"
+  | "point-occupied"
+  | "self-capture";
 
 export interface Engine {
   checkPlacement(
     gameRecord: GameRecord,
     point: Point,
   ): PlacementProblem | undefined;
+  stonesOnBoard(gameRecord: GameRecord): Stone[];
 }
 
 export const engine: Engine = {
   checkPlacement: (gameRecord, point) =>
     checkPlacement(gameRecord, point) as PlacementProblem | undefined,
+  stonesOnBoard: (gameRecord) => stonesOnBoard(gameRecord) as Stone[],
 };
