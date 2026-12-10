@@ -1,6 +1,7 @@
 import gameplayProblem from "@pstephenwille/go-game-domain/contracts/gameplay/schemas/gameplay-problem.schema.json";
 import { type GameRecord, loadEngine } from "@pstephenwille/go-game-engine";
 import { describe, expect, test } from "vitest";
+import boards from "../test-cases/boards.json";
 import corruptGameRecords from "../test-cases/corrupt-game-records.json";
 import placements from "../test-cases/placements.json";
 
@@ -18,6 +19,12 @@ describe("a Placement", () => {
   });
 });
 
+describe("the Stones on the Board", () => {
+  test.each(boards)("$name", ({ gameRecord, stones }) => {
+    expect(engine.stonesOnBoard(gameRecord as GameRecord)).toEqual(stones);
+  });
+});
+
 describe("a corrupt Game Record is an error", () => {
   test.each(corruptGameRecords)("$name", ({ gameRecord, error }) => {
     const checkNextPlacement = () =>
@@ -32,7 +39,7 @@ test("every problem code is one the contract defines", () => {
       engine.checkPlacement(gameRecord as GameRecord, point),
     )
     .filter((code) => code !== undefined);
-  expect(new Set(reportedCodes).size).toBe(2);
+  expect(new Set(reportedCodes).size).toBe(3);
   expect(gameplayProblem.properties.code.enum).toEqual(
     expect.arrayContaining(reportedCodes),
   );

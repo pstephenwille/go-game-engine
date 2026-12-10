@@ -1,0 +1,833 @@
+[
+  {
+    "name": "no Moves",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": []
+    },
+    "stones": []
+  },
+  {
+    "name": "two Placements",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "placement",
+          "moveNumber": 1,
+          "color": "black",
+          "point": {
+            "column": 5,
+            "row": 5
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 2,
+          "color": "white",
+          "point": {
+            "column": 6,
+            "row": 5
+          }
+        }
+      ]
+    },
+    "stones": [
+      {
+        "color": "black",
+        "point": {
+          "column": 5,
+          "row": 5
+        }
+      },
+      {
+        "color": "white",
+        "point": {
+          "column": 6,
+          "row": 5
+        }
+      }
+    ]
+  },
+  {
+    "name": "one Stone captured",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "placement",
+          "moveNumber": 1,
+          "color": "black",
+          "point": {
+            "column": 4,
+            "row": 5
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 2,
+          "color": "white",
+          "point": {
+            "column": 5,
+            "row": 5
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 3,
+          "color": "black",
+          "point": {
+            "column": 6,
+            "row": 5
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 4,
+          "color": "white",
+          "point": {
+            "column": 9,
+            "row": 1
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 5,
+          "color": "black",
+          "point": {
+            "column": 5,
+            "row": 4
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 6,
+          "color": "white",
+          "point": {
+            "column": 9,
+            "row": 3
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 7,
+          "color": "black",
+          "point": {
+            "column": 5,
+            "row": 6
+          }
+        }
+      ]
+    },
+    "stones": [
+      {
+        "color": "black",
+        "point": {
+          "column": 4,
+          "row": 5
+        }
+      },
+      {
+        "color": "black",
+        "point": {
+          "column": 6,
+          "row": 5
+        }
+      },
+      {
+        "color": "white",
+        "point": {
+          "column": 9,
+          "row": 1
+        }
+      },
+      {
+        "color": "black",
+        "point": {
+          "column": 5,
+          "row": 4
+        }
+      },
+      {
+        "color": "white",
+        "point": {
+          "column": 9,
+          "row": 3
+        }
+      },
+      {
+        "color": "black",
+        "point": {
+          "column": 5,
+          "row": 6
+        }
+      }
+    ]
+  },
+  {
+    "name": "a Stone captured at the edge",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "placement",
+          "moveNumber": 1,
+          "color": "black",
+          "point": {
+            "column": 4,
+            "row": 1
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 2,
+          "color": "white",
+          "point": {
+            "column": 5,
+            "row": 1
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 3,
+          "color": "black",
+          "point": {
+            "column": 6,
+            "row": 1
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 4,
+          "color": "white",
+          "point": {
+            "column": 9,
+            "row": 9
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 5,
+          "color": "black",
+          "point": {
+            "column": 5,
+            "row": 2
+          }
+        }
+      ]
+    },
+    "stones": [
+      {
+        "color": "black",
+        "point": {
+          "column": 4,
+          "row": 1
+        }
+      },
+      {
+        "color": "black",
+        "point": {
+          "column": 6,
+          "row": 1
+        }
+      },
+      {
+        "color": "white",
+        "point": {
+          "column": 9,
+          "row": 9
+        }
+      },
+      {
+        "color": "black",
+        "point": {
+          "column": 5,
+          "row": 2
+        }
+      }
+    ]
+  },
+  {
+    "name": "a Stone captured in a corner",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "placement",
+          "moveNumber": 1,
+          "color": "black",
+          "point": {
+            "column": 2,
+            "row": 1
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 2,
+          "color": "white",
+          "point": {
+            "column": 1,
+            "row": 1
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 3,
+          "color": "black",
+          "point": {
+            "column": 1,
+            "row": 2
+          }
+        }
+      ]
+    },
+    "stones": [
+      {
+        "color": "black",
+        "point": {
+          "column": 2,
+          "row": 1
+        }
+      },
+      {
+        "color": "black",
+        "point": {
+          "column": 1,
+          "row": 2
+        }
+      }
+    ]
+  },
+  {
+    "name": "connected Stones captured together",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "placement",
+          "moveNumber": 1,
+          "color": "black",
+          "point": {
+            "column": 1,
+            "row": 2
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 2,
+          "color": "white",
+          "point": {
+            "column": 1,
+            "row": 1
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 3,
+          "color": "black",
+          "point": {
+            "column": 2,
+            "row": 2
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 4,
+          "color": "white",
+          "point": {
+            "column": 2,
+            "row": 1
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 5,
+          "color": "black",
+          "point": {
+            "column": 3,
+            "row": 1
+          }
+        }
+      ]
+    },
+    "stones": [
+      {
+        "color": "black",
+        "point": {
+          "column": 1,
+          "row": 2
+        }
+      },
+      {
+        "color": "black",
+        "point": {
+          "column": 2,
+          "row": 2
+        }
+      },
+      {
+        "color": "black",
+        "point": {
+          "column": 3,
+          "row": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "two groups captured by one Placement",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "placement",
+          "moveNumber": 1,
+          "color": "black",
+          "point": {
+            "column": 1,
+            "row": 2
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 2,
+          "color": "white",
+          "point": {
+            "column": 1,
+            "row": 1
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 3,
+          "color": "black",
+          "point": {
+            "column": 2,
+            "row": 2
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 4,
+          "color": "white",
+          "point": {
+            "column": 2,
+            "row": 1
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 5,
+          "color": "black",
+          "point": {
+            "column": 4,
+            "row": 2
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 6,
+          "color": "white",
+          "point": {
+            "column": 4,
+            "row": 1
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 7,
+          "color": "black",
+          "point": {
+            "column": 5,
+            "row": 1
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 8,
+          "color": "white",
+          "point": {
+            "column": 9,
+            "row": 9
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 9,
+          "color": "black",
+          "point": {
+            "column": 3,
+            "row": 1
+          }
+        }
+      ]
+    },
+    "stones": [
+      {
+        "color": "black",
+        "point": {
+          "column": 1,
+          "row": 2
+        }
+      },
+      {
+        "color": "black",
+        "point": {
+          "column": 2,
+          "row": 2
+        }
+      },
+      {
+        "color": "black",
+        "point": {
+          "column": 4,
+          "row": 2
+        }
+      },
+      {
+        "color": "black",
+        "point": {
+          "column": 5,
+          "row": 1
+        }
+      },
+      {
+        "color": "white",
+        "point": {
+          "column": 9,
+          "row": 9
+        }
+      },
+      {
+        "color": "black",
+        "point": {
+          "column": 3,
+          "row": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "connected Stones with one Liberty left",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "placement",
+          "moveNumber": 1,
+          "color": "black",
+          "point": {
+            "column": 1,
+            "row": 2
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 2,
+          "color": "white",
+          "point": {
+            "column": 1,
+            "row": 1
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 3,
+          "color": "black",
+          "point": {
+            "column": 2,
+            "row": 2
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 4,
+          "color": "white",
+          "point": {
+            "column": 2,
+            "row": 1
+          }
+        }
+      ]
+    },
+    "stones": [
+      {
+        "color": "black",
+        "point": {
+          "column": 1,
+          "row": 2
+        }
+      },
+      {
+        "color": "white",
+        "point": {
+          "column": 1,
+          "row": 1
+        }
+      },
+      {
+        "color": "black",
+        "point": {
+          "column": 2,
+          "row": 2
+        }
+      },
+      {
+        "color": "white",
+        "point": {
+          "column": 2,
+          "row": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "a diagonal neighbor is not captured",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "placement",
+          "moveNumber": 1,
+          "color": "black",
+          "point": {
+            "column": 1,
+            "row": 2
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 2,
+          "color": "white",
+          "point": {
+            "column": 2,
+            "row": 2
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 3,
+          "color": "black",
+          "point": {
+            "column": 9,
+            "row": 9
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 4,
+          "color": "white",
+          "point": {
+            "column": 1,
+            "row": 1
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 5,
+          "color": "black",
+          "point": {
+            "column": 2,
+            "row": 1
+          }
+        }
+      ]
+    },
+    "stones": [
+      {
+        "color": "black",
+        "point": {
+          "column": 1,
+          "row": 2
+        }
+      },
+      {
+        "color": "white",
+        "point": {
+          "column": 2,
+          "row": 2
+        }
+      },
+      {
+        "color": "black",
+        "point": {
+          "column": 9,
+          "row": 9
+        }
+      },
+      {
+        "color": "black",
+        "point": {
+          "column": 2,
+          "row": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "a Stone with no Liberties of its own captures",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "placement",
+          "moveNumber": 1,
+          "color": "black",
+          "point": {
+            "column": 2,
+            "row": 2
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 2,
+          "color": "white",
+          "point": {
+            "column": 1,
+            "row": 2
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 3,
+          "color": "black",
+          "point": {
+            "column": 3,
+            "row": 1
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 4,
+          "color": "white",
+          "point": {
+            "column": 2,
+            "row": 1
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 5,
+          "color": "black",
+          "point": {
+            "column": 1,
+            "row": 1
+          }
+        }
+      ]
+    },
+    "stones": [
+      {
+        "color": "black",
+        "point": {
+          "column": 2,
+          "row": 2
+        }
+      },
+      {
+        "color": "white",
+        "point": {
+          "column": 1,
+          "row": 2
+        }
+      },
+      {
+        "color": "black",
+        "point": {
+          "column": 3,
+          "row": 1
+        }
+      },
+      {
+        "color": "black",
+        "point": {
+          "column": 1,
+          "row": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "White captures too",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "placement",
+          "moveNumber": 1,
+          "color": "black",
+          "point": {
+            "column": 1,
+            "row": 1
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 2,
+          "color": "white",
+          "point": {
+            "column": 2,
+            "row": 1
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 3,
+          "color": "black",
+          "point": {
+            "column": 5,
+            "row": 5
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 4,
+          "color": "white",
+          "point": {
+            "column": 1,
+            "row": 2
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 5,
+          "color": "black",
+          "point": {
+            "column": 6,
+            "row": 6
+          }
+        }
+      ]
+    },
+    "stones": [
+      {
+        "color": "white",
+        "point": {
+          "column": 2,
+          "row": 1
+        }
+      },
+      {
+        "color": "black",
+        "point": {
+          "column": 5,
+          "row": 5
+        }
+      },
+      {
+        "color": "white",
+        "point": {
+          "column": 1,
+          "row": 2
+        }
+      },
+      {
+        "color": "black",
+        "point": {
+          "column": 6,
+          "row": 6
+        }
+      }
+    ]
+  }
+]
