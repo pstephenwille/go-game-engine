@@ -1,0 +1,23 @@
+use serde::Deserialize;
+
+#[derive(Debug, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct GameRecord {
+    pub board_size: u8,
+    pub moves: Vec<Move>,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(tag = "type", rename_all = "kebab-case")]
+pub enum Move {
+    Placement { point: Point },
+}
+
+/// Coordinates are floating point because JavaScript callers can pass any
+/// number, and one that names no Point is an illegal Placement, not an
+/// unreadable one.
+#[derive(Clone, Copy, Debug, Deserialize, PartialEq)]
+pub struct Point {
+    pub column: f64,
+    pub row: f64,
+}
