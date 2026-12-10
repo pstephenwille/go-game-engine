@@ -13,8 +13,8 @@
 
 ## 3. Release
 
-- [ ] 3.1 Run every check in CI, add the publish workflow, and update CLAUDE.md with the commands; verify CI passes
-- [ ] 3.2 Merge, which publishes 0.1.0; verify a project outside this repo installs it and checks a Placement
+- [x] 3.1 Run every check in CI, add the publish workflow, and update CLAUDE.md with the commands; verify CI passes
+- [x] 3.2 Merge, which publishes 0.1.0; verify a project outside this repo installs it and checks a Placement
 
 ## Workflow follow-up
 
