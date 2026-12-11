@@ -3,6 +3,7 @@ import { type GameRecord, loadEngine } from "@pstephenwille/go-game-engine";
 import { describe, expect, test } from "vitest";
 import boards from "../test-cases/boards.json";
 import corruptGameRecords from "../test-cases/corrupt-game-records.json";
+import gameEnds from "../test-cases/game-ends.json";
 import placements from "../test-cases/placements.json";
 
 const domainFixtures = import.meta.glob<GameRecord>(
@@ -25,6 +26,12 @@ describe("the Stones on the Board", () => {
   });
 });
 
+describe("the end of a Game", () => {
+  test.each(gameEnds)("$name", ({ gameRecord, gameEnd }) => {
+    expect(engine.gameEnd(gameRecord as GameRecord) ?? null).toEqual(gameEnd);
+  });
+});
+
 describe("a corrupt Game Record is an error", () => {
   test.each(corruptGameRecords)("$name", ({ gameRecord, error }) => {
     const checkNextPlacement = () =>
@@ -39,7 +46,7 @@ test("every problem code is one the contract defines", () => {
       engine.checkPlacement(gameRecord as GameRecord, point),
     )
     .filter((code) => code !== undefined);
-  expect(new Set(reportedCodes).size).toBe(4);
+  expect(new Set(reportedCodes).size).toBe(5);
   expect(gameplayProblem.properties.code.enum).toEqual(
     expect.arrayContaining(reportedCodes),
   );
@@ -52,12 +59,15 @@ test("there are domain fixtures to replay", () => {
 test.each(Object.entries(domainFixtures))(
   "every Placement in %s is legal",
   (_, gameRecord) => {
-    gameRecord.moves.forEach(({ point }, index) => {
+    gameRecord.moves.forEach((nextMove, index) => {
+      if (nextMove.type !== "placement") return;
       const recordSoFar = {
         ...gameRecord,
         moves: gameRecord.moves.slice(0, index),
       };
-      expect(engine.checkPlacement(recordSoFar, point)).toBeUndefined();
+      expect(
+        engine.checkPlacement(recordSoFar, nextMove.point),
+      ).toBeUndefined();
     });
   },
 );

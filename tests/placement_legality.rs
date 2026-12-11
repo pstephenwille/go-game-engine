@@ -84,7 +84,9 @@ fn every_placement_in_the_domain_fixtures_is_legal() {
             moves: Vec::new(),
         };
         for next_move in game_record.moves {
-            let Move::Placement { point } = next_move;
+            let Move::Placement { point } = next_move else {
+                continue;
+            };
             let problem = check_placement(&replayed, point).unwrap();
             assert_eq!(problem, None, "{}", fixture.display());
             replayed.moves.push(next_move);

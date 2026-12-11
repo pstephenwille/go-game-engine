@@ -17,6 +17,12 @@ pub fn stones_on_board(game_record: JsValue) -> Result<JsValue, JsError> {
     Ok(serde_wasm_bindgen::to_value(&stones)?)
 }
 
+#[wasm_bindgen(js_name = gameEnd)]
+pub fn game_end(game_record: JsValue) -> Result<JsValue, JsError> {
+    let game_end = crate::game_end(&read_game_record(game_record)?)?;
+    Ok(serde_wasm_bindgen::to_value(&game_end)?)
+}
+
 fn read_game_record(game_record: JsValue) -> Result<GameRecord, JsError> {
     serde_wasm_bindgen::from_value(game_record)
         .map_err(|error| JsError::new(&format!("The Game Record cannot be read: {error}")))

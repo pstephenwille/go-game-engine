@@ -829,5 +829,67 @@
         }
       }
     ]
+  },
+  {
+    "name": "Placement after a Pass",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "pass",
+          "moveNumber": 1,
+          "color": "black"
+        },
+        {
+          "type": "placement",
+          "moveNumber": 2,
+          "color": "white",
+          "point": {
+            "column": 5,
+            "row": 5
+          }
+        }
+      ]
+    },
+    "stones": [
+      {
+        "color": "white",
+        "point": {
+          "column": 5,
+          "row": 5
+        }
+      }
+    ]
+  },
+  {
+    "name": "Resignation",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "placement",
+          "moveNumber": 1,
+          "color": "black",
+          "point": {
+            "column": 5,
+            "row": 5
+          }
+        },
+        {
+          "type": "resignation",
+          "moveNumber": 2,
+          "color": "white"
+        }
+      ]
+    },
+    "stones": [
+      {
+        "color": "black",
+        "point": {
+          "column": 5,
+          "row": 5
+        }
+      }
+    ]
   }
 ]

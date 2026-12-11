@@ -172,5 +172,80 @@
       ]
     },
     "error": "move 7 is illegal (situational-superko)"
+  },
+  {
+    "name": "Placement after a Resignation",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "resignation",
+          "moveNumber": 1,
+          "color": "black"
+        },
+        {
+          "type": "placement",
+          "moveNumber": 2,
+          "color": "white",
+          "point": {
+            "column": 5,
+            "row": 5
+          }
+        }
+      ]
+    },
+    "error": "move 2 is illegal (game-ended)"
+  },
+  {
+    "name": "Pass after the final Passes",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "pass",
+          "moveNumber": 1,
+          "color": "black"
+        },
+        {
+          "type": "pass",
+          "moveNumber": 2,
+          "color": "white"
+        },
+        {
+          "type": "pass",
+          "moveNumber": 3,
+          "color": "black"
+        }
+      ]
+    },
+    "error": "move 3 is illegal (game-ended)"
+  },
+  {
+    "name": "Resignation after a Resignation",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "placement",
+          "moveNumber": 1,
+          "color": "black",
+          "point": {
+            "column": 5,
+            "row": 5
+          }
+        },
+        {
+          "type": "resignation",
+          "moveNumber": 2,
+          "color": "white"
+        },
+        {
+          "type": "resignation",
+          "moveNumber": 3,
+          "color": "black"
+        }
+      ]
+    },
+    "error": "move 3 is illegal (game-ended)"
   }
 ]
