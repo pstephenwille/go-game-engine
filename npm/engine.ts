@@ -1,6 +1,7 @@
 import {
   checkPlacement,
   gameEnd,
+  score,
   stonesOnBoard,
 } from "./wasm/go_game_engine.js";
 
@@ -48,6 +49,21 @@ export type GameEnd =
   | { reason: "passes" }
   | { reason: "resignation"; resignedColor: Color };
 
+export interface ColorScore {
+  stones: number;
+  surroundedPoints: Point[];
+  /** Includes Komi for White. */
+  total: number;
+}
+
+export interface Score {
+  black: ColorScore;
+  white: ColorScore;
+  komi: number;
+  winner: Color;
+  margin: number;
+}
+
 export interface Engine {
   checkPlacement(
     gameRecord: GameRecord,
@@ -55,6 +71,8 @@ export interface Engine {
   ): PlacementProblem | undefined;
   stonesOnBoard(gameRecord: GameRecord): Stone[];
   gameEnd(gameRecord: GameRecord): GameEnd | undefined;
+  /** Scores the Board as it stands, whether or not the Game has ended. */
+  score(gameRecord: GameRecord): Score;
 }
 
 export const engine: Engine = {
@@ -62,4 +80,5 @@ export const engine: Engine = {
     checkPlacement(gameRecord, point) as PlacementProblem | undefined,
   stonesOnBoard: (gameRecord) => stonesOnBoard(gameRecord) as Stone[],
   gameEnd: (gameRecord) => gameEnd(gameRecord) as GameEnd | undefined,
+  score: (gameRecord) => score(gameRecord) as Score,
 };

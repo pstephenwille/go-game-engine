@@ -8,7 +8,10 @@ export default defineConfig({
     projects: [
       { test: { name: "node", environment: "node", include } },
       {
-        optimizeDeps: { include: ["@pstephenwille/go-game-engine"] },
+        optimizeDeps: {
+          include: ["@pstephenwille/go-game-engine"],
+          force: true,
+        },
         test: {
           name: "browser",
           include,

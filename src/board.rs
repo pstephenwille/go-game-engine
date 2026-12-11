@@ -137,7 +137,7 @@ impl Replay {
 }
 
 #[derive(Clone)]
-struct Board {
+pub(crate) struct Board {
     size: u8,
     stones: Vec<Stone>,
 }
@@ -194,17 +194,51 @@ impl Board {
 
     /// Finds the Stones connected to this one, itself included.
     fn group_of(&self, stone: Stone) -> Vec<Stone> {
-        let mut group = vec![stone];
+        self.connected_points(stone.point)
+            .into_iter()
+            .filter_map(|point| self.stone_at(point))
+            .collect()
+    }
+
+    /// Finds the connected Points that hold the same Color as this one, or
+    /// that are empty like it, itself included.
+    fn connected_points(&self, point: Point) -> Vec<Point> {
+        let color = self.color_at(point);
+        let mut connected = vec![point];
         let mut next = 0;
-        while let Some(member) = group.get(next).copied() {
-            for neighbor in self.neighbors_of(member.point) {
-                if neighbor.color == stone.color && !group.contains(&neighbor) {
-                    group.push(neighbor);
+        while let Some(member) = connected.get(next).copied() {
+            for beside in self.points_beside(member) {
+                if self.color_at(beside) == color && !connected.contains(&beside) {
+                    connected.push(beside);
                 }
             }
             next += 1;
         }
-        group
+        connected
+    }
+
+    pub(crate) fn stone_count(&self, color: Color) -> usize {
+        self.stones
+            .iter()
+            .filter(|stone| stone.color == color)
+            .count()
+    }
+
+    pub(crate) fn points_surrounded_by(&self, color: Color) -> Vec<Point> {
+        self.points()
+            .filter(|point| self.color_at(*point).is_none())
+            .filter(|point| self.is_surrounded_by(color, *point))
+            .collect()
+    }
+
+    fn is_surrounded_by(&self, color: Color, empty_point: Point) -> bool {
+        let bordering_colors: Vec<Color> = self
+            .connected_points(empty_point)
+            .into_iter()
+            .flat_map(|point| self.neighbors_of(point))
+            .map(|stone| stone.color)
+            .collect();
+        bordering_colors.contains(&color) && !bordering_colors.contains(&color.opponent())
     }
 
     fn has_liberty(&self, group: &[Stone]) -> bool {
@@ -230,6 +264,19 @@ impl Board {
         .into_iter()
         .map(|(column, row)| Point { column, row })
         .filter(|point| self.contains(*point))
+    }
+
+    fn points(&self) -> impl Iterator<Item = Point> {
+        (1..=self.size).flat_map(|row| {
+            (1..=self.size).map(move |column| Point {
+                column: column.into(),
+                row: row.into(),
+            })
+        })
+    }
+
+    fn color_at(&self, point: Point) -> Option<Color> {
+        self.stone_at(point).map(|stone| stone.color)
     }
 
     fn stone_at(&self, point: Point) -> Option<Stone> {
@@ -284,5 +331,9 @@ pub fn game_end(game_record: &GameRecord) -> Result<Option<GameEnd>, CorruptGame
 ///
 /// Fails when the Game Record contains an illegal move.
 pub fn stones_on_board(game_record: &GameRecord) -> Result<Vec<Stone>, CorruptGameRecord> {
-    Ok(Replay::of(game_record)?.board.stones)
+    Ok(board_after(game_record)?.stones)
+}
+
+pub(crate) fn board_after(game_record: &GameRecord) -> Result<Board, CorruptGameRecord> {
+    Ok(Replay::of(game_record)?.board)
 }
