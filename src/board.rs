@@ -1,5 +1,6 @@
 use std::fmt;
 
+use crate::game_end::GameEnd;
 use crate::game_record::{GameRecord, Move, Point};
 use crate::stone::{Color, Stone};
 
@@ -9,6 +10,7 @@ pub enum PlacementProblem {
     PointOccupied,
     SelfCapture,
     SituationalSuperko,
+    GameEnded,
 }
 
 impl PlacementProblem {
@@ -19,6 +21,7 @@ impl PlacementProblem {
             Self::PointOccupied => "point-occupied",
             Self::SelfCapture => "self-capture",
             Self::SituationalSuperko => "situational-superko",
+            Self::GameEnded => "game-ended",
         }
     }
 }
@@ -58,18 +61,17 @@ struct Replay {
 impl Replay {
     fn of(game_record: &GameRecord) -> Result<Self, CorruptGameRecord> {
         let mut replay = Self::start(game_record.board_size);
-        for (index, Move::Placement { point }) in game_record.moves.iter().enumerate() {
-            let stone = Stone {
-                color: Color::to_move_after(index),
-                point: *point,
+        for (index, next_move) in game_record.moves.iter().enumerate() {
+            let has_ended = GameEnd::after(&game_record.moves[..index]).is_some();
+            let outcome = if has_ended {
+                Err(PlacementProblem::GameEnded)
+            } else {
+                replay.make(next_move, Color::to_move_after(index))
             };
-            if let Some(problem) = replay.problem_with(stone) {
-                return Err(CorruptGameRecord {
-                    move_number: index + 1,
-                    problem,
-                });
-            }
-            replay.place(stone);
+            outcome.map_err(|problem| CorruptGameRecord {
+                move_number: index + 1,
+                problem,
+            })?;
         }
         Ok(replay)
     }
@@ -86,6 +88,26 @@ impl Replay {
             }],
             board,
         }
+    }
+
+    fn make(&mut self, next_move: &Move, color: Color) -> Result<(), PlacementProblem> {
+        let Move::Placement { point } = *next_move else {
+            self.give_turn_to(color.opponent());
+            return Ok(());
+        };
+        let stone = Stone { color, point };
+        if let Some(problem) = self.problem_with(stone) {
+            return Err(problem);
+        }
+        self.place(stone);
+        Ok(())
+    }
+
+    fn give_turn_to(&mut self, next_color: Color) {
+        self.states.push(GameState {
+            board: self.board.clone(),
+            next_color,
+        });
     }
 
     fn place(&mut self, stone: Stone) {
@@ -240,7 +262,20 @@ pub fn check_placement(
         color: Color::to_move_after(game_record.moves.len()),
         point,
     };
+    if game_end(game_record)?.is_some() {
+        return Ok(Some(PlacementProblem::GameEnded));
+    }
     Ok(Replay::of(game_record)?.problem_with(stone))
+}
+
+/// Reports how the Game ended, or `None` while it goes on.
+///
+/// # Errors
+///
+/// Fails when the Game Record contains an illegal move.
+pub fn game_end(game_record: &GameRecord) -> Result<Option<GameEnd>, CorruptGameRecord> {
+    Replay::of(game_record)?;
+    Ok(GameEnd::after(&game_record.moves))
 }
 
 /// Lists the Stones on the Board after the Game Record's Moves, oldest first.

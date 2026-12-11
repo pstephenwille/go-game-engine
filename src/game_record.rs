@@ -11,6 +11,8 @@ pub struct GameRecord {
 #[serde(tag = "type", rename_all = "kebab-case")]
 pub enum Move {
     Placement { point: Point },
+    Pass,
+    Resignation,
 }
 
 /// Coordinates are floating point because JavaScript callers can pass any
