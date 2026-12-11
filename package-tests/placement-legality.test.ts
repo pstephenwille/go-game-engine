@@ -39,7 +39,7 @@ test("every problem code is one the contract defines", () => {
       engine.checkPlacement(gameRecord as GameRecord, point),
     )
     .filter((code) => code !== undefined);
-  expect(new Set(reportedCodes).size).toBe(3);
+  expect(new Set(reportedCodes).size).toBe(4);
   expect(gameplayProblem.properties.code.enum).toEqual(
     expect.arrayContaining(reportedCodes),
   );

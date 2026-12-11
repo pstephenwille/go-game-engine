@@ -8,6 +8,7 @@ pub enum PlacementProblem {
     PointOffBoard,
     PointOccupied,
     SelfCapture,
+    SituationalSuperko,
 }
 
 impl PlacementProblem {
@@ -17,6 +18,7 @@ impl PlacementProblem {
             Self::PointOffBoard => "point-off-board",
             Self::PointOccupied => "point-occupied",
             Self::SelfCapture => "self-capture",
+            Self::SituationalSuperko => "situational-superko",
         }
     }
 }
@@ -40,34 +42,94 @@ impl fmt::Display for CorruptGameRecord {
 
 impl std::error::Error for CorruptGameRecord {}
 
+/// What Situational Superko compares: the same Board with the other Player's
+/// turn next is a different state.
+#[derive(PartialEq)]
+struct GameState {
+    board: Board,
+    next_color: Color,
+}
+
+struct Replay {
+    board: Board,
+    states: Vec<GameState>,
+}
+
+impl Replay {
+    fn of(game_record: &GameRecord) -> Result<Self, CorruptGameRecord> {
+        let mut replay = Self::start(game_record.board_size);
+        for (index, Move::Placement { point }) in game_record.moves.iter().enumerate() {
+            let stone = Stone {
+                color: Color::to_move_after(index),
+                point: *point,
+            };
+            if let Some(problem) = replay.problem_with(stone) {
+                return Err(CorruptGameRecord {
+                    move_number: index + 1,
+                    problem,
+                });
+            }
+            replay.place(stone);
+        }
+        Ok(replay)
+    }
+
+    fn start(board_size: u8) -> Self {
+        let board = Board {
+            size: board_size,
+            stones: Vec::new(),
+        };
+        Self {
+            states: vec![GameState {
+                board: board.clone(),
+                next_color: Color::to_move_after(0),
+            }],
+            board,
+        }
+    }
+
+    fn place(&mut self, stone: Stone) {
+        let state = self.state_after(stone);
+        self.board = state.board.clone();
+        self.states.push(state);
+    }
+
+    fn problem_with(&self, stone: Stone) -> Option<PlacementProblem> {
+        self.board
+            .problem_with(stone)
+            .or_else(|| self.superko_problem_with(stone))
+    }
+
+    fn superko_problem_with(&self, stone: Stone) -> Option<PlacementProblem> {
+        self.states
+            .contains(&self.state_after(stone))
+            .then_some(PlacementProblem::SituationalSuperko)
+    }
+
+    fn state_after(&self, stone: Stone) -> GameState {
+        GameState {
+            board: self.board.after(stone),
+            next_color: stone.color.opponent(),
+        }
+    }
+}
+
 #[derive(Clone)]
 struct Board {
     size: u8,
     stones: Vec<Stone>,
 }
 
-impl Board {
-    fn replay(game_record: &GameRecord) -> Result<Self, CorruptGameRecord> {
-        let mut board = Self {
-            size: game_record.board_size,
-            stones: Vec::new(),
-        };
-        for (index, Move::Placement { point }) in game_record.moves.iter().enumerate() {
-            let stone = Stone {
-                color: Color::to_move_after(index),
-                point: *point,
-            };
-            if let Some(problem) = board.problem_with(stone) {
-                return Err(CorruptGameRecord {
-                    move_number: index + 1,
-                    problem,
-                });
-            }
-            board.place(stone);
-        }
-        Ok(board)
+/// Stones are listed oldest first, so equal Boards can list them differently.
+impl PartialEq for Board {
+    fn eq(&self, other: &Self) -> bool {
+        self.size == other.size
+            && self.stones.len() == other.stones.len()
+            && self.stones.iter().all(|stone| other.stones.contains(stone))
     }
+}
 
+impl Board {
     fn problem_with(&self, stone: Stone) -> Option<PlacementProblem> {
         if !self.contains(stone.point) {
             return Some(PlacementProblem::PointOffBoard);
@@ -82,9 +144,14 @@ impl Board {
     }
 
     fn is_self_capture(&self, stone: Stone) -> bool {
-        let mut board_after = self.clone();
-        board_after.place(stone);
+        let board_after = self.after(stone);
         !board_after.has_liberty(&board_after.group_of(stone))
+    }
+
+    fn after(&self, stone: Stone) -> Self {
+        let mut board = self.clone();
+        board.place(stone);
+        board
     }
 
     fn place(&mut self, stone: Stone) {
@@ -173,7 +240,7 @@ pub fn check_placement(
         color: Color::to_move_after(game_record.moves.len()),
         point,
     };
-    Ok(Board::replay(game_record)?.problem_with(stone))
+    Ok(Replay::of(game_record)?.problem_with(stone))
 }
 
 /// Lists the Stones on the Board after the Game Record's Moves, oldest first.
@@ -182,5 +249,5 @@ pub fn check_placement(
 ///
 /// Fails when the Game Record contains an illegal move.
 pub fn stones_on_board(game_record: &GameRecord) -> Result<Vec<Stone>, CorruptGameRecord> {
-    Ok(Board::replay(game_record)?.stones)
+    Ok(Replay::of(game_record)?.board.stones)
 }

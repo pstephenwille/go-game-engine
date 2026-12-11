@@ -20,6 +20,14 @@ impl Color {
             Self::White
         }
     }
+
+    #[must_use]
+    pub fn opponent(self) -> Self {
+        match self {
+            Self::Black => Self::White,
+            Self::White => Self::Black,
+        }
+    }
 }
 
 #[derive(Clone, Copy, Debug, Deserialize, PartialEq, Serialize)]

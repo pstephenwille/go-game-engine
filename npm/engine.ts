@@ -24,7 +24,8 @@ export interface Stone {
 export type PlacementProblem =
   | "point-off-board"
   | "point-occupied"
-  | "self-capture";
+  | "self-capture"
+  | "situational-superko";
 
 export interface Engine {
   checkPlacement(
