@@ -5,6 +5,7 @@ import boards from "../test-cases/boards.json";
 import corruptGameRecords from "../test-cases/corrupt-game-records.json";
 import gameEnds from "../test-cases/game-ends.json";
 import placements from "../test-cases/placements.json";
+import scores from "../test-cases/scores.json";
 
 const domainFixtures = import.meta.glob<GameRecord>(
   "../node_modules/@pstephenwille/go-game-domain/fixtures/game-record/*.json",
@@ -29,6 +30,12 @@ describe("the Stones on the Board", () => {
 describe("the end of a Game", () => {
   test.each(gameEnds)("$name", ({ gameRecord, gameEnd }) => {
     expect(engine.gameEnd(gameRecord as GameRecord) ?? null).toEqual(gameEnd);
+  });
+});
+
+describe("the score", () => {
+  test.each(scores)("$name", ({ gameRecord, score }) => {
+    expect(engine.score(gameRecord as GameRecord)).toEqual(score);
   });
 });
 
