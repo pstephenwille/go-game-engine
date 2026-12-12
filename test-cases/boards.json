@@ -891,5 +891,139 @@
         }
       }
     ]
+  },
+  {
+    "name": "a Stone captured in the far corner of a 19×19 Board",
+    "gameRecord": {
+      "boardSize": 19,
+      "moves": [
+        {
+          "type": "placement",
+          "moveNumber": 1,
+          "color": "black",
+          "point": {
+            "column": 18,
+            "row": 19
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 2,
+          "color": "white",
+          "point": {
+            "column": 19,
+            "row": 19
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 3,
+          "color": "black",
+          "point": {
+            "column": 19,
+            "row": 18
+          }
+        }
+      ]
+    },
+    "stones": [
+      {
+        "color": "black",
+        "point": {
+          "column": 18,
+          "row": 19
+        }
+      },
+      {
+        "color": "black",
+        "point": {
+          "column": 19,
+          "row": 18
+        }
+      }
+    ]
+  },
+  {
+    "name": "a Stone captured at the edge of a 13×13 Board",
+    "gameRecord": {
+      "boardSize": 13,
+      "moves": [
+        {
+          "type": "placement",
+          "moveNumber": 1,
+          "color": "black",
+          "point": {
+            "column": 12,
+            "row": 7
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 2,
+          "color": "white",
+          "point": {
+            "column": 13,
+            "row": 7
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 3,
+          "color": "black",
+          "point": {
+            "column": 13,
+            "row": 6
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 4,
+          "color": "white",
+          "point": {
+            "column": 1,
+            "row": 1
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 5,
+          "color": "black",
+          "point": {
+            "column": 13,
+            "row": 8
+          }
+        }
+      ]
+    },
+    "stones": [
+      {
+        "color": "black",
+        "point": {
+          "column": 12,
+          "row": 7
+        }
+      },
+      {
+        "color": "black",
+        "point": {
+          "column": 13,
+          "row": 6
+        }
+      },
+      {
+        "color": "white",
+        "point": {
+          "column": 1,
+          "row": 1
+        }
+      },
+      {
+        "color": "black",
+        "point": {
+          "column": 13,
+          "row": 8
+        }
+      }
+    ]
   }
 ]

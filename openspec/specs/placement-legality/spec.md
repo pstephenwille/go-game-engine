@@ -54,6 +54,11 @@ A Placement whose Point is not on the board SHALL be reported as `point-off-boar
 - **WHEN** a test's Game Record has board size 3 and the Placement is at column 4, row 1
 - **THEN** it is reported as `point-off-board`
 
+#### Scenario: Larger Boards
+
+- **WHEN** the board size is 13 or 19 and the Placement is just past an edge, such as column 20 on a 19×19 Board
+- **THEN** it is reported as `point-off-board`, while the far corner, such as column 19, row 19, is legal
+
 ### Requirement: Reject a Placement on a stone
 
 A Placement on a Point that already has a stone SHALL be reported as `point-occupied`, whichever color the stone is.

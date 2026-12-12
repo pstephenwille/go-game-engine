@@ -49,6 +49,11 @@ After a Placement, the other Player's Stones that have no Liberties SHALL be off
 - **WHEN** connected white Stones still have one Liberty
 - **THEN** all of them are reported
 
+#### Scenario: Larger Boards
+
+- **WHEN** Black takes the last Liberty of a white Stone at the far edge or corner of a 13×13 or 19×19 Board
+- **THEN** that Stone is no longer reported
+
 #### Scenario: Diagonal neighbors
 
 - **WHEN** two white Stones touch only diagonally and Black captures one
