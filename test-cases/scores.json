@@ -1682,5 +1682,27 @@
       "winner": "white",
       "margin": 0.5
     }
+  },
+  {
+    "name": "empty 19×19 Board",
+    "gameRecord": {
+      "boardSize": 19,
+      "moves": []
+    },
+    "score": {
+      "black": {
+        "stones": 0,
+        "surroundedPoints": [],
+        "total": 0
+      },
+      "white": {
+        "stones": 0,
+        "surroundedPoints": [],
+        "total": 7.5
+      },
+      "komi": 7.5,
+      "winner": "white",
+      "margin": 7.5
+    }
   }
 ]

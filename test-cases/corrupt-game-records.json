@@ -247,5 +247,23 @@
       ]
     },
     "error": "move 3 is illegal (game-ended)"
+  },
+  {
+    "name": "recorded Placement off a 13×13 Board",
+    "gameRecord": {
+      "boardSize": 13,
+      "moves": [
+        {
+          "type": "placement",
+          "moveNumber": 1,
+          "color": "black",
+          "point": {
+            "column": 14,
+            "row": 5
+          }
+        }
+      ]
+    },
+    "error": "move 1"
   }
 ]

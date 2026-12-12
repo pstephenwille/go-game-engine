@@ -1030,5 +1030,53 @@
       "row": 5
     },
     "problem": "game-ended"
+  },
+  {
+    "name": "corner at column 13, row 13 of a 13×13 Board",
+    "gameRecord": {
+      "boardSize": 13,
+      "moves": []
+    },
+    "point": {
+      "column": 13,
+      "row": 13
+    },
+    "problem": null
+  },
+  {
+    "name": "past the bottom edge of a 13×13 Board",
+    "gameRecord": {
+      "boardSize": 13,
+      "moves": []
+    },
+    "point": {
+      "column": 7,
+      "row": 14
+    },
+    "problem": "point-off-board"
+  },
+  {
+    "name": "corner at column 19, row 19 of a 19×19 Board",
+    "gameRecord": {
+      "boardSize": 19,
+      "moves": []
+    },
+    "point": {
+      "column": 19,
+      "row": 19
+    },
+    "problem": null
+  },
+  {
+    "name": "past the right edge of a 19×19 Board",
+    "gameRecord": {
+      "boardSize": 19,
+      "moves": []
+    },
+    "point": {
+      "column": 20,
+      "row": 10
+    },
+    "problem": "point-off-board"
   }
 ]
