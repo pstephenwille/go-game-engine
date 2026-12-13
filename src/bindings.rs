@@ -39,6 +39,12 @@ pub fn connected_stones(game_record: JsValue, point: JsValue) -> Result<JsValue,
 }
 
 #[wasm_bindgen]
+pub fn captures(game_record: JsValue) -> Result<JsValue, JsError> {
+    let captures = crate::captures(&read_game_record(game_record)?)?;
+    Ok(serde_wasm_bindgen::to_value(&captures)?)
+}
+
+#[wasm_bindgen]
 pub fn score(game_record: JsValue) -> Result<JsValue, JsError> {
     let score = crate::score(&read_game_record(game_record)?)?;
     Ok(serde_wasm_bindgen::to_value(&score)?)

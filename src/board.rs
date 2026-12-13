@@ -1,3 +1,4 @@
+use serde::{Deserialize, Serialize};
 use std::fmt;
 
 use crate::game_end::GameEnd;
@@ -66,9 +67,18 @@ struct GameState {
     next_color: Color,
 }
 
+/// How many of the other Player's Stones each Color has captured. Dead Stones
+/// are removed by agreement, not captured, so they are not counted.
+#[derive(Clone, Copy, Debug, Default, Deserialize, PartialEq, Eq, Serialize)]
+pub struct Captures {
+    pub black: usize,
+    pub white: usize,
+}
+
 pub(crate) struct Replay {
     pub(crate) board: Board,
     pub(crate) dead_stones: Vec<Stone>,
+    captures: Captures,
     states: Vec<GameState>,
     stage: Stage,
 }
@@ -101,6 +111,7 @@ impl Replay {
             }],
             board,
             dead_stones: Vec::new(),
+            captures: Captures::default(),
             stage: Stage::START,
         }
     }
@@ -164,9 +175,16 @@ impl Replay {
     }
 
     fn place(&mut self, stone: Stone) {
+        let opponent = stone.color.opponent();
+        let opponent_stones_before = self.board.stone_count(opponent);
         let state = self.state_after(stone);
         self.board = state.board.clone();
         self.states.push(state);
+        let captured = opponent_stones_before - self.board.stone_count(opponent);
+        match stone.color {
+            Color::Black => self.captures.black += captured,
+            Color::White => self.captures.white += captured,
+        }
     }
 
     fn placement_problem_with(&self, stone: Stone) -> Option<MoveProblem> {
@@ -429,6 +447,15 @@ pub fn connected_stones(
     point: Point,
 ) -> Result<Vec<Stone>, CorruptGameRecord> {
     Ok(Replay::of(game_record)?.board.connected_stones(point))
+}
+
+/// Counts the Stones each Color has captured so far.
+///
+/// # Errors
+///
+/// Fails when the Game Record contains an illegal move.
+pub fn captures(game_record: &GameRecord) -> Result<Captures, CorruptGameRecord> {
+    Ok(Replay::of(game_record)?.captures)
 }
 
 fn board_after(game_record: &GameRecord) -> Result<Board, CorruptGameRecord> {
