@@ -1,4 +1,5 @@
 import {
+  captures,
   checkMove,
   connectedStones,
   dueMove,
@@ -80,6 +81,12 @@ export type GameEnd =
   | { reason: "acceptance" }
   | { reason: "resignation"; resignedColor: Color };
 
+/** How many of the other Player's Stones each Color has captured. */
+export interface Captures {
+  black: number;
+  white: number;
+}
+
 export interface ColorScore {
   stones: number;
   surroundedPoints: Point[];
@@ -106,6 +113,8 @@ export interface Engine {
   /** The Stone on the Point and every Stone connected to it, in no order. */
   connectedStones(gameRecord: GameRecord, point: Point): Stone[];
   gameEnd(gameRecord: GameRecord): GameEnd | undefined;
+  /** Dead Stones are removed by agreement, not captured, so they don't count. */
+  captures(gameRecord: GameRecord): Captures;
   /** Scores the Board as it stands, whether or not the Game has ended. */
   score(gameRecord: GameRecord): Score;
 }
@@ -118,5 +127,6 @@ export const engine: Engine = {
   connectedStones: (gameRecord, point) =>
     connectedStones(gameRecord, point) as Stone[],
   gameEnd: (gameRecord) => gameEnd(gameRecord) as GameEnd | undefined,
+  captures: (gameRecord) => captures(gameRecord) as Captures,
   score: (gameRecord) => score(gameRecord) as Score,
 };

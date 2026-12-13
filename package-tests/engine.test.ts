@@ -7,6 +7,7 @@ import {
 } from "@pstephenwille/go-game-engine";
 import { describe, expect, test } from "vitest";
 import boards from "../test-cases/boards.json";
+import captureCounts from "../test-cases/captures.json";
 import connectedStones from "../test-cases/connected-stones.json";
 import corruptGameRecords from "../test-cases/corrupt-game-records.json";
 import dueMoves from "../test-cases/due-moves.json";
@@ -64,6 +65,12 @@ describe("the Stones on the Board", () => {
 describe("the end of a Game", () => {
   test.each(gameEnds)("$name", ({ gameRecord, gameEnd }) => {
     expect(engine.gameEnd(gameRecord as GameRecord) ?? null).toEqual(gameEnd);
+  });
+});
+
+describe("the Stones each Color has captured", () => {
+  test.each(captureCounts)("$name", ({ gameRecord, captures }) => {
+    expect(engine.captures(gameRecord as GameRecord)).toEqual(captures);
   });
 });
 
