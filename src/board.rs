@@ -2,18 +2,25 @@ use std::fmt;
 
 use crate::game_end::GameEnd;
 use crate::game_record::{GameRecord, Move, Point};
+use crate::stage::{DueMove, Stage};
 use crate::stone::{Color, Stone};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum PlacementProblem {
+pub enum MoveProblem {
     PointOffBoard,
     PointOccupied,
     SelfCapture,
     SituationalSuperko,
     GameEnded,
+    DeadStoneProposalDue,
+    AnswerDue,
+    NoDeadStoneProposalDue,
+    NoDeadStoneProposal,
+    PointEmpty,
+    OwnStone,
 }
 
-impl PlacementProblem {
+impl MoveProblem {
     #[must_use]
     pub fn code(self) -> &'static str {
         match self {
@@ -22,6 +29,12 @@ impl PlacementProblem {
             Self::SelfCapture => "self-capture",
             Self::SituationalSuperko => "situational-superko",
             Self::GameEnded => "game-ended",
+            Self::DeadStoneProposalDue => "dead-stone-proposal-due",
+            Self::AnswerDue => "answer-due",
+            Self::NoDeadStoneProposalDue => "no-dead-stone-proposal-due",
+            Self::NoDeadStoneProposal => "no-dead-stone-proposal",
+            Self::PointEmpty => "point-empty",
+            Self::OwnStone => "own-stone",
         }
     }
 }
@@ -29,7 +42,7 @@ impl PlacementProblem {
 #[derive(Debug, PartialEq, Eq)]
 pub struct CorruptGameRecord {
     move_number: usize,
-    problem: PlacementProblem,
+    problem: MoveProblem,
 }
 
 impl fmt::Display for CorruptGameRecord {
@@ -53,25 +66,25 @@ struct GameState {
     next_color: Color,
 }
 
-struct Replay {
-    board: Board,
+pub(crate) struct Replay {
+    pub(crate) board: Board,
+    pub(crate) dead_stones: Vec<Stone>,
     states: Vec<GameState>,
+    stage: Stage,
 }
 
 impl Replay {
-    fn of(game_record: &GameRecord) -> Result<Self, CorruptGameRecord> {
+    pub(crate) fn of(game_record: &GameRecord) -> Result<Self, CorruptGameRecord> {
         let mut replay = Self::start(game_record.board_size);
         for (index, next_move) in game_record.moves.iter().enumerate() {
-            let has_ended = GameEnd::after(&game_record.moves[..index]).is_some();
-            let outcome = if has_ended {
-                Err(PlacementProblem::GameEnded)
-            } else {
-                replay.make(next_move, Color::to_move_after(index))
-            };
-            outcome.map_err(|problem| CorruptGameRecord {
-                move_number: index + 1,
-                problem,
-            })?;
+            let color = Color::to_move_after(index);
+            if let Some(problem) = replay.problem_with(next_move, color) {
+                return Err(CorruptGameRecord {
+                    move_number: index + 1,
+                    problem,
+                });
+            }
+            replay.make(next_move, color);
         }
         Ok(replay)
     }
@@ -87,20 +100,60 @@ impl Replay {
                 next_color: Color::to_move_after(0),
             }],
             board,
+            dead_stones: Vec::new(),
+            stage: Stage::START,
         }
     }
 
-    fn make(&mut self, next_move: &Move, color: Color) -> Result<(), PlacementProblem> {
-        let Move::Placement { point } = *next_move else {
+    /// Makes a Move already found legal.
+    fn make(&mut self, next_move: &Move, color: Color) {
+        if let Move::Placement { point } = next_move {
+            self.place(Stone {
+                color,
+                point: *point,
+            });
+        } else {
             self.give_turn_to(color.opponent());
-            return Ok(());
-        };
-        let stone = Stone { color, point };
-        if let Some(problem) = self.problem_with(stone) {
-            return Err(problem);
         }
-        self.place(stone);
-        Ok(())
+        if let (Stage::AnswerDue { candidates }, Move::Acceptance) = (&self.stage, next_move) {
+            self.remove_dead_stones(candidates.clone());
+        }
+        self.stage = self.stage.after(next_move, color);
+    }
+
+    fn remove_dead_stones(&mut self, candidates: Vec<Point>) {
+        for candidate in candidates {
+            for stone in self.board.connected_stones(candidate) {
+                if !self.dead_stones.contains(&stone) {
+                    self.dead_stones.push(stone);
+                }
+            }
+        }
+        self.board
+            .stones
+            .retain(|stone| !self.dead_stones.contains(stone));
+    }
+
+    fn problem_with(&self, next_move: &Move, color: Color) -> Option<MoveProblem> {
+        match (&self.stage, next_move) {
+            (Stage::Ended(_), _) => Some(MoveProblem::GameEnded),
+            (_, Move::Resignation)
+            | (Stage::AnswerDue { .. }, Move::Acceptance | Move::Dispute) => None,
+            (Stage::AnswerDue { .. }, _) => Some(MoveProblem::AnswerDue),
+            (Stage::ProposalDue, Move::DeadStoneProposal { candidates }) => {
+                self.board.problem_with_candidates(candidates, color)
+            }
+            (Stage::ProposalDue, Move::Placement { .. } | Move::Pass) => {
+                Some(MoveProblem::DeadStoneProposalDue)
+            }
+            (_, Move::Acceptance | Move::Dispute) => Some(MoveProblem::NoDeadStoneProposal),
+            (_, Move::DeadStoneProposal { .. }) => Some(MoveProblem::NoDeadStoneProposalDue),
+            (_, Move::Placement { point }) => self.placement_problem_with(Stone {
+                color,
+                point: *point,
+            }),
+            (_, Move::Pass) => None,
+        }
     }
 
     fn give_turn_to(&mut self, next_color: Color) {
@@ -116,16 +169,16 @@ impl Replay {
         self.states.push(state);
     }
 
-    fn problem_with(&self, stone: Stone) -> Option<PlacementProblem> {
+    fn placement_problem_with(&self, stone: Stone) -> Option<MoveProblem> {
         self.board
             .problem_with(stone)
             .or_else(|| self.superko_problem_with(stone))
     }
 
-    fn superko_problem_with(&self, stone: Stone) -> Option<PlacementProblem> {
+    fn superko_problem_with(&self, stone: Stone) -> Option<MoveProblem> {
         self.states
             .contains(&self.state_after(stone))
-            .then_some(PlacementProblem::SituationalSuperko)
+            .then_some(MoveProblem::SituationalSuperko)
     }
 
     fn state_after(&self, stone: Stone) -> GameState {
@@ -152,17 +205,38 @@ impl PartialEq for Board {
 }
 
 impl Board {
-    fn problem_with(&self, stone: Stone) -> Option<PlacementProblem> {
+    fn problem_with(&self, stone: Stone) -> Option<MoveProblem> {
         if !self.contains(stone.point) {
-            return Some(PlacementProblem::PointOffBoard);
+            return Some(MoveProblem::PointOffBoard);
         }
         if self.stone_at(stone.point).is_some() {
-            return Some(PlacementProblem::PointOccupied);
+            return Some(MoveProblem::PointOccupied);
         }
         if self.is_self_capture(stone) {
-            return Some(PlacementProblem::SelfCapture);
+            return Some(MoveProblem::SelfCapture);
         }
         None
+    }
+
+    fn problem_with_candidates(
+        &self,
+        candidates: &[Point],
+        proposer: Color,
+    ) -> Option<MoveProblem> {
+        candidates
+            .iter()
+            .find_map(|candidate| self.problem_with_candidate(*candidate, proposer))
+    }
+
+    fn problem_with_candidate(&self, candidate: Point, proposer: Color) -> Option<MoveProblem> {
+        if !self.contains(candidate) {
+            return Some(MoveProblem::PointOffBoard);
+        }
+        match self.color_at(candidate) {
+            None => Some(MoveProblem::PointEmpty),
+            Some(color) if color == proposer => Some(MoveProblem::OwnStone),
+            Some(_) => None,
+        }
     }
 
     fn is_self_capture(&self, stone: Stone) -> bool {
@@ -198,6 +272,12 @@ impl Board {
             .into_iter()
             .filter_map(|point| self.stone_at(point))
             .collect()
+    }
+
+    fn connected_stones(&self, point: Point) -> Vec<Stone> {
+        self.stone_at(point)
+            .map(|stone| self.group_of(stone))
+            .unwrap_or_default()
     }
 
     /// Finds the connected Points that hold the same Color as this one, or
@@ -295,24 +375,19 @@ impl Board {
     }
 }
 
-/// Reports why a Placement is illegal, or `None` when it is legal.
+/// Reports why a Move by the Player whose turn it is would be illegal, or
+/// `None` when it is legal.
 ///
 /// # Errors
 ///
 /// Fails when the Game Record itself contains an illegal move, because blaming
-/// the new Placement for bad stored data would mislead the Player.
-pub fn check_placement(
+/// the new Move for bad stored data would mislead the Player.
+pub fn check_move(
     game_record: &GameRecord,
-    point: Point,
-) -> Result<Option<PlacementProblem>, CorruptGameRecord> {
-    let stone = Stone {
-        color: Color::to_move_after(game_record.moves.len()),
-        point,
-    };
-    if game_end(game_record)?.is_some() {
-        return Ok(Some(PlacementProblem::GameEnded));
-    }
-    Ok(Replay::of(game_record)?.problem_with(stone))
+    next_move: &Move,
+) -> Result<Option<MoveProblem>, CorruptGameRecord> {
+    let color = Color::to_move_after(game_record.moves.len());
+    Ok(Replay::of(game_record)?.problem_with(next_move, color))
 }
 
 /// Reports how the Game ended, or `None` while it goes on.
@@ -321,8 +396,17 @@ pub fn check_placement(
 ///
 /// Fails when the Game Record contains an illegal move.
 pub fn game_end(game_record: &GameRecord) -> Result<Option<GameEnd>, CorruptGameRecord> {
-    Replay::of(game_record)?;
-    Ok(GameEnd::after(&game_record.moves))
+    Ok(Replay::of(game_record)?.stage.game_end())
+}
+
+/// Reports whether a Dead Stone Proposal or its answer is due, or `None`
+/// when any Move may be made or the Game has ended.
+///
+/// # Errors
+///
+/// Fails when the Game Record contains an illegal move.
+pub fn due_move(game_record: &GameRecord) -> Result<Option<DueMove>, CorruptGameRecord> {
+    Ok(Replay::of(game_record)?.stage.due_move())
 }
 
 /// Lists the Stones on the Board after the Game Record's Moves, oldest first.
@@ -334,6 +418,19 @@ pub fn stones_on_board(game_record: &GameRecord) -> Result<Vec<Stone>, CorruptGa
     Ok(board_after(game_record)?.stones)
 }
 
-pub(crate) fn board_after(game_record: &GameRecord) -> Result<Board, CorruptGameRecord> {
+/// Lists the Stone on a Point and every Stone connected to it, or nothing
+/// when the Point is empty.
+///
+/// # Errors
+///
+/// Fails when the Game Record contains an illegal move.
+pub fn connected_stones(
+    game_record: &GameRecord,
+    point: Point,
+) -> Result<Vec<Stone>, CorruptGameRecord> {
+    Ok(Replay::of(game_record)?.board.connected_stones(point))
+}
+
+fn board_after(game_record: &GameRecord) -> Result<Board, CorruptGameRecord> {
     Ok(Replay::of(game_record)?.board)
 }

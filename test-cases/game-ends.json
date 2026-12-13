@@ -22,7 +22,7 @@
     "gameEnd": null
   },
   {
-    "name": "Black passes, then White",
+    "name": "Black passes, then White, before any Dispute",
     "gameRecord": {
       "boardSize": 9,
       "moves": [
@@ -38,9 +38,7 @@
         }
       ]
     },
-    "gameEnd": {
-      "reason": "passes"
-    }
+    "gameEnd": null
   },
   {
     "name": "White passes, then Black",
@@ -71,7 +69,7 @@
     "gameEnd": null
   },
   {
-    "name": "White passes again",
+    "name": "White passes again, before any Dispute",
     "gameRecord": {
       "boardSize": 9,
       "moves": [
@@ -101,9 +99,7 @@
         }
       ]
     },
-    "gameEnd": {
-      "reason": "passes"
-    }
+    "gameEnd": null
   },
   {
     "name": "Placements between Passes",
@@ -198,6 +194,311 @@
         {
           "type": "resignation",
           "moveNumber": 2,
+          "color": "white"
+        }
+      ]
+    },
+    "gameEnd": {
+      "reason": "resignation",
+      "resignedColor": "white"
+    }
+  },
+  {
+    "name": "White accepts the Dead Stone Proposal",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "placement",
+          "moveNumber": 1,
+          "color": "black",
+          "point": {
+            "column": 1,
+            "row": 1
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 2,
+          "color": "white",
+          "point": {
+            "column": 9,
+            "row": 9
+          }
+        },
+        {
+          "type": "pass",
+          "moveNumber": 3,
+          "color": "black"
+        },
+        {
+          "type": "pass",
+          "moveNumber": 4,
+          "color": "white"
+        },
+        {
+          "type": "dead-stone-proposal",
+          "moveNumber": 5,
+          "color": "black",
+          "candidates": [
+            {
+              "column": 9,
+              "row": 9
+            }
+          ]
+        },
+        {
+          "type": "acceptance",
+          "moveNumber": 6,
+          "color": "white"
+        }
+      ]
+    },
+    "gameEnd": {
+      "reason": "acceptance"
+    }
+  },
+  {
+    "name": "White disputes the Dead Stone Proposal",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "placement",
+          "moveNumber": 1,
+          "color": "black",
+          "point": {
+            "column": 1,
+            "row": 1
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 2,
+          "color": "white",
+          "point": {
+            "column": 9,
+            "row": 9
+          }
+        },
+        {
+          "type": "pass",
+          "moveNumber": 3,
+          "color": "black"
+        },
+        {
+          "type": "pass",
+          "moveNumber": 4,
+          "color": "white"
+        },
+        {
+          "type": "dead-stone-proposal",
+          "moveNumber": 5,
+          "color": "black",
+          "candidates": [
+            {
+              "column": 9,
+              "row": 9
+            }
+          ]
+        },
+        {
+          "type": "dispute",
+          "moveNumber": 6,
+          "color": "white"
+        }
+      ]
+    },
+    "gameEnd": null
+  },
+  {
+    "name": "Black passes, then White, after a Dispute",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "placement",
+          "moveNumber": 1,
+          "color": "black",
+          "point": {
+            "column": 1,
+            "row": 1
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 2,
+          "color": "white",
+          "point": {
+            "column": 9,
+            "row": 9
+          }
+        },
+        {
+          "type": "pass",
+          "moveNumber": 3,
+          "color": "black"
+        },
+        {
+          "type": "pass",
+          "moveNumber": 4,
+          "color": "white"
+        },
+        {
+          "type": "dead-stone-proposal",
+          "moveNumber": 5,
+          "color": "black",
+          "candidates": [
+            {
+              "column": 9,
+              "row": 9
+            }
+          ]
+        },
+        {
+          "type": "dispute",
+          "moveNumber": 6,
+          "color": "white"
+        },
+        {
+          "type": "pass",
+          "moveNumber": 7,
+          "color": "black"
+        },
+        {
+          "type": "pass",
+          "moveNumber": 8,
+          "color": "white"
+        }
+      ]
+    },
+    "gameEnd": {
+      "reason": "passes"
+    }
+  },
+  {
+    "name": "White passes, then Black, after a Dispute",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "placement",
+          "moveNumber": 1,
+          "color": "black",
+          "point": {
+            "column": 1,
+            "row": 1
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 2,
+          "color": "white",
+          "point": {
+            "column": 9,
+            "row": 9
+          }
+        },
+        {
+          "type": "pass",
+          "moveNumber": 3,
+          "color": "black"
+        },
+        {
+          "type": "pass",
+          "moveNumber": 4,
+          "color": "white"
+        },
+        {
+          "type": "dead-stone-proposal",
+          "moveNumber": 5,
+          "color": "black",
+          "candidates": [
+            {
+              "column": 9,
+              "row": 9
+            }
+          ]
+        },
+        {
+          "type": "dispute",
+          "moveNumber": 6,
+          "color": "white"
+        },
+        {
+          "type": "placement",
+          "moveNumber": 7,
+          "color": "black",
+          "point": {
+            "column": 5,
+            "row": 5
+          }
+        },
+        {
+          "type": "pass",
+          "moveNumber": 8,
+          "color": "white"
+        },
+        {
+          "type": "pass",
+          "moveNumber": 9,
+          "color": "black"
+        }
+      ]
+    },
+    "gameEnd": null
+  },
+  {
+    "name": "Black resigns instead of proposing",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "pass",
+          "moveNumber": 1,
+          "color": "black"
+        },
+        {
+          "type": "pass",
+          "moveNumber": 2,
+          "color": "white"
+        },
+        {
+          "type": "resignation",
+          "moveNumber": 3,
+          "color": "black"
+        }
+      ]
+    },
+    "gameEnd": {
+      "reason": "resignation",
+      "resignedColor": "black"
+    }
+  },
+  {
+    "name": "White resigns instead of answering",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "pass",
+          "moveNumber": 1,
+          "color": "black"
+        },
+        {
+          "type": "pass",
+          "moveNumber": 2,
+          "color": "white"
+        },
+        {
+          "type": "dead-stone-proposal",
+          "moveNumber": 3,
+          "color": "black",
+          "candidates": []
+        },
+        {
+          "type": "resignation",
+          "moveNumber": 4,
           "color": "white"
         }
       ]

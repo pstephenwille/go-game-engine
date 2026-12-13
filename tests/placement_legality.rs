@@ -2,7 +2,7 @@ use std::error::Error;
 use std::fs;
 use std::path::{Path, PathBuf};
 
-use go_game_engine::{GameRecord, Move, Point, check_placement};
+use go_game_engine::{GameRecord, Move, Point, check_move};
 use serde::Deserialize;
 
 const DOMAIN_FIXTURES: &str = "node_modules/@pstephenwille/go-game-domain/fixtures/game-record";
@@ -39,11 +39,7 @@ fn domain_fixtures() -> Vec<PathBuf> {
 
 fn check_unread_record(game_record: serde_json::Value) -> Result<(), Box<dyn Error>> {
     let game_record: GameRecord = serde_json::from_value(game_record)?;
-    let new_point = Point {
-        column: 1.0,
-        row: 1.0,
-    };
-    check_placement(&game_record, new_point)?;
+    check_move(&game_record, &Move::Pass)?;
     Ok(())
 }
 
@@ -53,7 +49,8 @@ fn placements_are_judged_as_the_cases_say() {
         serde_json::from_str(&read("test-cases/placements.json")).unwrap();
     assert_ne!(cases.len(), 0, "no cases found");
     for case in cases {
-        let problem = check_placement(&case.game_record, case.point)
+        let placement = Move::Placement { point: case.point };
+        let problem = check_move(&case.game_record, &placement)
             .unwrap()
             .map(|problem| problem.code().to_owned());
         assert_eq!(problem, case.problem, "{}", case.name);
@@ -74,7 +71,7 @@ fn corrupt_game_records_are_errors() {
 }
 
 #[test]
-fn every_placement_in_the_domain_fixtures_is_legal() {
+fn every_move_in_the_domain_fixtures_is_legal() {
     let fixtures = domain_fixtures();
     assert_ne!(fixtures.len(), 0, "no domain fixtures found");
     for fixture in fixtures {
@@ -84,10 +81,7 @@ fn every_placement_in_the_domain_fixtures_is_legal() {
             moves: Vec::new(),
         };
         for next_move in game_record.moves {
-            let Move::Placement { point } = next_move else {
-                continue;
-            };
-            let problem = check_placement(&replayed, point).unwrap();
+            let problem = check_move(&replayed, &next_move).unwrap();
             assert_eq!(problem, None, "{}", fixture.display());
             replayed.moves.push(next_move);
         }

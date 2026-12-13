@@ -1,0 +1,215 @@
+[
+  {
+    "name": "new Game",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": []
+    },
+    "dueMove": null
+  },
+  {
+    "name": "Black passes, then White",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "pass",
+          "moveNumber": 1,
+          "color": "black"
+        },
+        {
+          "type": "pass",
+          "moveNumber": 2,
+          "color": "white"
+        }
+      ]
+    },
+    "dueMove": "dead-stone-proposal"
+  },
+  {
+    "name": "White passes, then Black",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "placement",
+          "moveNumber": 1,
+          "color": "black",
+          "point": {
+            "column": 5,
+            "row": 5
+          }
+        },
+        {
+          "type": "pass",
+          "moveNumber": 2,
+          "color": "white"
+        },
+        {
+          "type": "pass",
+          "moveNumber": 3,
+          "color": "black"
+        }
+      ]
+    },
+    "dueMove": null
+  },
+  {
+    "name": "White passes, Black passes, White passes again",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "placement",
+          "moveNumber": 1,
+          "color": "black",
+          "point": {
+            "column": 5,
+            "row": 5
+          }
+        },
+        {
+          "type": "pass",
+          "moveNumber": 2,
+          "color": "white"
+        },
+        {
+          "type": "pass",
+          "moveNumber": 3,
+          "color": "black"
+        },
+        {
+          "type": "pass",
+          "moveNumber": 4,
+          "color": "white"
+        }
+      ]
+    },
+    "dueMove": "dead-stone-proposal"
+  },
+  {
+    "name": "Dead Stone Proposal made",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "pass",
+          "moveNumber": 1,
+          "color": "black"
+        },
+        {
+          "type": "pass",
+          "moveNumber": 2,
+          "color": "white"
+        },
+        {
+          "type": "dead-stone-proposal",
+          "moveNumber": 3,
+          "color": "black",
+          "candidates": []
+        }
+      ]
+    },
+    "dueMove": "answer"
+  },
+  {
+    "name": "after a Dispute",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "pass",
+          "moveNumber": 1,
+          "color": "black"
+        },
+        {
+          "type": "pass",
+          "moveNumber": 2,
+          "color": "white"
+        },
+        {
+          "type": "dead-stone-proposal",
+          "moveNumber": 3,
+          "color": "black",
+          "candidates": []
+        },
+        {
+          "type": "dispute",
+          "moveNumber": 4,
+          "color": "white"
+        }
+      ]
+    },
+    "dueMove": null
+  },
+  {
+    "name": "Black passes, then White, after a Dispute",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "pass",
+          "moveNumber": 1,
+          "color": "black"
+        },
+        {
+          "type": "pass",
+          "moveNumber": 2,
+          "color": "white"
+        },
+        {
+          "type": "dead-stone-proposal",
+          "moveNumber": 3,
+          "color": "black",
+          "candidates": []
+        },
+        {
+          "type": "dispute",
+          "moveNumber": 4,
+          "color": "white"
+        },
+        {
+          "type": "pass",
+          "moveNumber": 5,
+          "color": "black"
+        },
+        {
+          "type": "pass",
+          "moveNumber": 6,
+          "color": "white"
+        }
+      ]
+    },
+    "dueMove": null
+  },
+  {
+    "name": "after an Acceptance",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "pass",
+          "moveNumber": 1,
+          "color": "black"
+        },
+        {
+          "type": "pass",
+          "moveNumber": 2,
+          "color": "white"
+        },
+        {
+          "type": "dead-stone-proposal",
+          "moveNumber": 3,
+          "color": "black",
+          "candidates": []
+        },
+        {
+          "type": "acceptance",
+          "moveNumber": 4,
+          "color": "white"
+        }
+      ]
+    },
+    "dueMove": null
+  }
+]

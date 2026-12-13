@@ -18,7 +18,8 @@
       },
       "komi": 7.5,
       "winner": "white",
-      "margin": 7.5
+      "margin": 7.5,
+      "deadStones": []
     }
   },
   {
@@ -371,7 +372,8 @@
       },
       "komi": 7.5,
       "winner": "black",
-      "margin": 73.5
+      "margin": 73.5,
+      "deadStones": []
     }
   },
   {
@@ -810,7 +812,8 @@
       },
       "komi": 7.5,
       "winner": "black",
-      "margin": 1.5
+      "margin": 1.5,
+      "deadStones": []
     }
   },
   {
@@ -1213,7 +1216,8 @@
       },
       "komi": 7.5,
       "winner": "white",
-      "margin": 7.5
+      "margin": 7.5,
+      "deadStones": []
     }
   },
   {
@@ -1521,7 +1525,8 @@
       },
       "komi": 7.5,
       "winner": "white",
-      "margin": 35.5
+      "margin": 35.5,
+      "deadStones": []
     }
   },
   {
@@ -1585,7 +1590,8 @@
       },
       "komi": 7.5,
       "winner": "white",
-      "margin": 5.5
+      "margin": 5.5,
+      "deadStones": []
     }
   },
   {
@@ -1680,7 +1686,8 @@
       },
       "komi": 7.5,
       "winner": "white",
-      "margin": 0.5
+      "margin": 0.5,
+      "deadStones": []
     }
   },
   {
@@ -1702,7 +1709,882 @@
       },
       "komi": 7.5,
       "winner": "white",
-      "margin": 7.5
+      "margin": 7.5,
+      "deadStones": []
+    }
+  },
+  {
+    "name": "accepted Dead Stone",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "placement",
+          "moveNumber": 1,
+          "color": "black",
+          "point": {
+            "column": 5,
+            "row": 5
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 2,
+          "color": "white",
+          "point": {
+            "column": 9,
+            "row": 9
+          }
+        },
+        {
+          "type": "pass",
+          "moveNumber": 3,
+          "color": "black"
+        },
+        {
+          "type": "pass",
+          "moveNumber": 4,
+          "color": "white"
+        },
+        {
+          "type": "dead-stone-proposal",
+          "moveNumber": 5,
+          "color": "black",
+          "candidates": [
+            {
+              "column": 9,
+              "row": 9
+            }
+          ]
+        },
+        {
+          "type": "acceptance",
+          "moveNumber": 6,
+          "color": "white"
+        }
+      ]
+    },
+    "score": {
+      "black": {
+        "stones": 1,
+        "surroundedPoints": [
+          {
+            "column": 1,
+            "row": 1
+          },
+          {
+            "column": 2,
+            "row": 1
+          },
+          {
+            "column": 3,
+            "row": 1
+          },
+          {
+            "column": 4,
+            "row": 1
+          },
+          {
+            "column": 5,
+            "row": 1
+          },
+          {
+            "column": 6,
+            "row": 1
+          },
+          {
+            "column": 7,
+            "row": 1
+          },
+          {
+            "column": 8,
+            "row": 1
+          },
+          {
+            "column": 9,
+            "row": 1
+          },
+          {
+            "column": 1,
+            "row": 2
+          },
+          {
+            "column": 2,
+            "row": 2
+          },
+          {
+            "column": 3,
+            "row": 2
+          },
+          {
+            "column": 4,
+            "row": 2
+          },
+          {
+            "column": 5,
+            "row": 2
+          },
+          {
+            "column": 6,
+            "row": 2
+          },
+          {
+            "column": 7,
+            "row": 2
+          },
+          {
+            "column": 8,
+            "row": 2
+          },
+          {
+            "column": 9,
+            "row": 2
+          },
+          {
+            "column": 1,
+            "row": 3
+          },
+          {
+            "column": 2,
+            "row": 3
+          },
+          {
+            "column": 3,
+            "row": 3
+          },
+          {
+            "column": 4,
+            "row": 3
+          },
+          {
+            "column": 5,
+            "row": 3
+          },
+          {
+            "column": 6,
+            "row": 3
+          },
+          {
+            "column": 7,
+            "row": 3
+          },
+          {
+            "column": 8,
+            "row": 3
+          },
+          {
+            "column": 9,
+            "row": 3
+          },
+          {
+            "column": 1,
+            "row": 4
+          },
+          {
+            "column": 2,
+            "row": 4
+          },
+          {
+            "column": 3,
+            "row": 4
+          },
+          {
+            "column": 4,
+            "row": 4
+          },
+          {
+            "column": 5,
+            "row": 4
+          },
+          {
+            "column": 6,
+            "row": 4
+          },
+          {
+            "column": 7,
+            "row": 4
+          },
+          {
+            "column": 8,
+            "row": 4
+          },
+          {
+            "column": 9,
+            "row": 4
+          },
+          {
+            "column": 1,
+            "row": 5
+          },
+          {
+            "column": 2,
+            "row": 5
+          },
+          {
+            "column": 3,
+            "row": 5
+          },
+          {
+            "column": 4,
+            "row": 5
+          },
+          {
+            "column": 6,
+            "row": 5
+          },
+          {
+            "column": 7,
+            "row": 5
+          },
+          {
+            "column": 8,
+            "row": 5
+          },
+          {
+            "column": 9,
+            "row": 5
+          },
+          {
+            "column": 1,
+            "row": 6
+          },
+          {
+            "column": 2,
+            "row": 6
+          },
+          {
+            "column": 3,
+            "row": 6
+          },
+          {
+            "column": 4,
+            "row": 6
+          },
+          {
+            "column": 5,
+            "row": 6
+          },
+          {
+            "column": 6,
+            "row": 6
+          },
+          {
+            "column": 7,
+            "row": 6
+          },
+          {
+            "column": 8,
+            "row": 6
+          },
+          {
+            "column": 9,
+            "row": 6
+          },
+          {
+            "column": 1,
+            "row": 7
+          },
+          {
+            "column": 2,
+            "row": 7
+          },
+          {
+            "column": 3,
+            "row": 7
+          },
+          {
+            "column": 4,
+            "row": 7
+          },
+          {
+            "column": 5,
+            "row": 7
+          },
+          {
+            "column": 6,
+            "row": 7
+          },
+          {
+            "column": 7,
+            "row": 7
+          },
+          {
+            "column": 8,
+            "row": 7
+          },
+          {
+            "column": 9,
+            "row": 7
+          },
+          {
+            "column": 1,
+            "row": 8
+          },
+          {
+            "column": 2,
+            "row": 8
+          },
+          {
+            "column": 3,
+            "row": 8
+          },
+          {
+            "column": 4,
+            "row": 8
+          },
+          {
+            "column": 5,
+            "row": 8
+          },
+          {
+            "column": 6,
+            "row": 8
+          },
+          {
+            "column": 7,
+            "row": 8
+          },
+          {
+            "column": 8,
+            "row": 8
+          },
+          {
+            "column": 9,
+            "row": 8
+          },
+          {
+            "column": 1,
+            "row": 9
+          },
+          {
+            "column": 2,
+            "row": 9
+          },
+          {
+            "column": 3,
+            "row": 9
+          },
+          {
+            "column": 4,
+            "row": 9
+          },
+          {
+            "column": 5,
+            "row": 9
+          },
+          {
+            "column": 6,
+            "row": 9
+          },
+          {
+            "column": 7,
+            "row": 9
+          },
+          {
+            "column": 8,
+            "row": 9
+          },
+          {
+            "column": 9,
+            "row": 9
+          }
+        ],
+        "total": 81
+      },
+      "white": {
+        "stones": 0,
+        "surroundedPoints": [],
+        "total": 7.5
+      },
+      "komi": 7.5,
+      "winner": "black",
+      "margin": 73.5,
+      "deadStones": [
+        {
+          "column": 9,
+          "row": 9
+        }
+      ]
+    }
+  },
+  {
+    "name": "accepted Dead Stone Proposal identifying one Stone of a group",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "placement",
+          "moveNumber": 1,
+          "color": "black",
+          "point": {
+            "column": 5,
+            "row": 5
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 2,
+          "color": "white",
+          "point": {
+            "column": 9,
+            "row": 9
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 3,
+          "color": "black",
+          "point": {
+            "column": 1,
+            "row": 1
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 4,
+          "color": "white",
+          "point": {
+            "column": 9,
+            "row": 8
+          }
+        },
+        {
+          "type": "pass",
+          "moveNumber": 5,
+          "color": "black"
+        },
+        {
+          "type": "pass",
+          "moveNumber": 6,
+          "color": "white"
+        },
+        {
+          "type": "dead-stone-proposal",
+          "moveNumber": 7,
+          "color": "black",
+          "candidates": [
+            {
+              "column": 9,
+              "row": 9
+            }
+          ]
+        },
+        {
+          "type": "acceptance",
+          "moveNumber": 8,
+          "color": "white"
+        }
+      ]
+    },
+    "score": {
+      "black": {
+        "stones": 2,
+        "surroundedPoints": [
+          {
+            "column": 2,
+            "row": 1
+          },
+          {
+            "column": 3,
+            "row": 1
+          },
+          {
+            "column": 4,
+            "row": 1
+          },
+          {
+            "column": 5,
+            "row": 1
+          },
+          {
+            "column": 6,
+            "row": 1
+          },
+          {
+            "column": 7,
+            "row": 1
+          },
+          {
+            "column": 8,
+            "row": 1
+          },
+          {
+            "column": 9,
+            "row": 1
+          },
+          {
+            "column": 1,
+            "row": 2
+          },
+          {
+            "column": 2,
+            "row": 2
+          },
+          {
+            "column": 3,
+            "row": 2
+          },
+          {
+            "column": 4,
+            "row": 2
+          },
+          {
+            "column": 5,
+            "row": 2
+          },
+          {
+            "column": 6,
+            "row": 2
+          },
+          {
+            "column": 7,
+            "row": 2
+          },
+          {
+            "column": 8,
+            "row": 2
+          },
+          {
+            "column": 9,
+            "row": 2
+          },
+          {
+            "column": 1,
+            "row": 3
+          },
+          {
+            "column": 2,
+            "row": 3
+          },
+          {
+            "column": 3,
+            "row": 3
+          },
+          {
+            "column": 4,
+            "row": 3
+          },
+          {
+            "column": 5,
+            "row": 3
+          },
+          {
+            "column": 6,
+            "row": 3
+          },
+          {
+            "column": 7,
+            "row": 3
+          },
+          {
+            "column": 8,
+            "row": 3
+          },
+          {
+            "column": 9,
+            "row": 3
+          },
+          {
+            "column": 1,
+            "row": 4
+          },
+          {
+            "column": 2,
+            "row": 4
+          },
+          {
+            "column": 3,
+            "row": 4
+          },
+          {
+            "column": 4,
+            "row": 4
+          },
+          {
+            "column": 5,
+            "row": 4
+          },
+          {
+            "column": 6,
+            "row": 4
+          },
+          {
+            "column": 7,
+            "row": 4
+          },
+          {
+            "column": 8,
+            "row": 4
+          },
+          {
+            "column": 9,
+            "row": 4
+          },
+          {
+            "column": 1,
+            "row": 5
+          },
+          {
+            "column": 2,
+            "row": 5
+          },
+          {
+            "column": 3,
+            "row": 5
+          },
+          {
+            "column": 4,
+            "row": 5
+          },
+          {
+            "column": 6,
+            "row": 5
+          },
+          {
+            "column": 7,
+            "row": 5
+          },
+          {
+            "column": 8,
+            "row": 5
+          },
+          {
+            "column": 9,
+            "row": 5
+          },
+          {
+            "column": 1,
+            "row": 6
+          },
+          {
+            "column": 2,
+            "row": 6
+          },
+          {
+            "column": 3,
+            "row": 6
+          },
+          {
+            "column": 4,
+            "row": 6
+          },
+          {
+            "column": 5,
+            "row": 6
+          },
+          {
+            "column": 6,
+            "row": 6
+          },
+          {
+            "column": 7,
+            "row": 6
+          },
+          {
+            "column": 8,
+            "row": 6
+          },
+          {
+            "column": 9,
+            "row": 6
+          },
+          {
+            "column": 1,
+            "row": 7
+          },
+          {
+            "column": 2,
+            "row": 7
+          },
+          {
+            "column": 3,
+            "row": 7
+          },
+          {
+            "column": 4,
+            "row": 7
+          },
+          {
+            "column": 5,
+            "row": 7
+          },
+          {
+            "column": 6,
+            "row": 7
+          },
+          {
+            "column": 7,
+            "row": 7
+          },
+          {
+            "column": 8,
+            "row": 7
+          },
+          {
+            "column": 9,
+            "row": 7
+          },
+          {
+            "column": 1,
+            "row": 8
+          },
+          {
+            "column": 2,
+            "row": 8
+          },
+          {
+            "column": 3,
+            "row": 8
+          },
+          {
+            "column": 4,
+            "row": 8
+          },
+          {
+            "column": 5,
+            "row": 8
+          },
+          {
+            "column": 6,
+            "row": 8
+          },
+          {
+            "column": 7,
+            "row": 8
+          },
+          {
+            "column": 8,
+            "row": 8
+          },
+          {
+            "column": 9,
+            "row": 8
+          },
+          {
+            "column": 1,
+            "row": 9
+          },
+          {
+            "column": 2,
+            "row": 9
+          },
+          {
+            "column": 3,
+            "row": 9
+          },
+          {
+            "column": 4,
+            "row": 9
+          },
+          {
+            "column": 5,
+            "row": 9
+          },
+          {
+            "column": 6,
+            "row": 9
+          },
+          {
+            "column": 7,
+            "row": 9
+          },
+          {
+            "column": 8,
+            "row": 9
+          },
+          {
+            "column": 9,
+            "row": 9
+          }
+        ],
+        "total": 81
+      },
+      "white": {
+        "stones": 0,
+        "surroundedPoints": [],
+        "total": 7.5
+      },
+      "komi": 7.5,
+      "winner": "black",
+      "margin": 73.5,
+      "deadStones": [
+        {
+          "column": 9,
+          "row": 9
+        },
+        {
+          "column": 9,
+          "row": 8
+        }
+      ]
+    }
+  },
+  {
+    "name": "disputed Dead Stone Proposal",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "placement",
+          "moveNumber": 1,
+          "color": "black",
+          "point": {
+            "column": 5,
+            "row": 5
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 2,
+          "color": "white",
+          "point": {
+            "column": 9,
+            "row": 9
+          }
+        },
+        {
+          "type": "pass",
+          "moveNumber": 3,
+          "color": "black"
+        },
+        {
+          "type": "pass",
+          "moveNumber": 4,
+          "color": "white"
+        },
+        {
+          "type": "dead-stone-proposal",
+          "moveNumber": 5,
+          "color": "black",
+          "candidates": [
+            {
+              "column": 9,
+              "row": 9
+            }
+          ]
+        },
+        {
+          "type": "dispute",
+          "moveNumber": 6,
+          "color": "white"
+        }
+      ]
+    },
+    "score": {
+      "black": {
+        "stones": 1,
+        "surroundedPoints": [],
+        "total": 1
+      },
+      "white": {
+        "stones": 1,
+        "surroundedPoints": [],
+        "total": 8.5
+      },
+      "komi": 7.5,
+      "winner": "white",
+      "margin": 7.5,
+      "deadStones": []
     }
   }
 ]

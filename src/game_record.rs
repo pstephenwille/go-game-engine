@@ -13,6 +13,9 @@ pub enum Move {
     Placement { point: Point },
     Pass,
     Resignation,
+    DeadStoneProposal { candidates: Vec<Point> },
+    Acceptance,
+    Dispute,
 }
 
 /// Coordinates are floating point because JavaScript callers can pass any

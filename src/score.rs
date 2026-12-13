@@ -1,18 +1,20 @@
 use serde::{Deserialize, Serialize};
 
-use crate::board::{Board, CorruptGameRecord, board_after};
+use crate::board::{Board, CorruptGameRecord, Replay};
 use crate::game_record::{GameRecord, Point};
 use crate::stone::Color;
 
 const KOMI: f64 = 7.5;
 
 #[derive(Debug, Deserialize, PartialEq, Serialize)]
+#[serde(rename_all = "camelCase")]
 pub struct Score {
     pub black: ColorScore,
     pub white: ColorScore,
     pub komi: f64,
     pub winner: Color,
     pub margin: f64,
+    pub dead_stones: Vec<Point>,
 }
 
 #[derive(Debug, Deserialize, PartialEq, Serialize)]
@@ -41,13 +43,16 @@ impl ColorScore {
     }
 }
 
-/// Scores the Board as it stands, whether or not the Game has ended.
+/// Scores the Board as it stands, whether or not the Game has ended. After an
+/// Acceptance, the Dead Stones are already off the Board.
 ///
 /// # Errors
 ///
 /// Fails when the Game Record contains an illegal move.
 pub fn score(game_record: &GameRecord) -> Result<Score, CorruptGameRecord> {
-    let board = board_after(game_record)?;
+    let Replay {
+        board, dead_stones, ..
+    } = Replay::of(game_record)?;
     let black = ColorScore::on(&board, Color::Black, 0.0);
     let white = ColorScore::on(&board, Color::White, KOMI);
     let winner = if black.total > white.total {
@@ -61,5 +66,6 @@ pub fn score(game_record: &GameRecord) -> Result<Score, CorruptGameRecord> {
         margin: (black.total - white.total).abs(),
         black,
         white,
+        dead_stones: dead_stones.into_iter().map(|stone| stone.point).collect(),
     })
 }
