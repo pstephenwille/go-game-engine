@@ -1025,5 +1025,134 @@
         }
       }
     ]
+  },
+  {
+    "name": "Dead Stones removed after an Acceptance",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "placement",
+          "moveNumber": 1,
+          "color": "black",
+          "point": {
+            "column": 5,
+            "row": 5
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 2,
+          "color": "white",
+          "point": {
+            "column": 9,
+            "row": 9
+          }
+        },
+        {
+          "type": "pass",
+          "moveNumber": 3,
+          "color": "black"
+        },
+        {
+          "type": "pass",
+          "moveNumber": 4,
+          "color": "white"
+        },
+        {
+          "type": "dead-stone-proposal",
+          "moveNumber": 5,
+          "color": "black",
+          "candidates": [
+            {
+              "column": 9,
+              "row": 9
+            }
+          ]
+        },
+        {
+          "type": "acceptance",
+          "moveNumber": 6,
+          "color": "white"
+        }
+      ]
+    },
+    "stones": [
+      {
+        "color": "black",
+        "point": {
+          "column": 5,
+          "row": 5
+        }
+      }
+    ]
+  },
+  {
+    "name": "Stones kept after a Dispute",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "placement",
+          "moveNumber": 1,
+          "color": "black",
+          "point": {
+            "column": 5,
+            "row": 5
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 2,
+          "color": "white",
+          "point": {
+            "column": 9,
+            "row": 9
+          }
+        },
+        {
+          "type": "pass",
+          "moveNumber": 3,
+          "color": "black"
+        },
+        {
+          "type": "pass",
+          "moveNumber": 4,
+          "color": "white"
+        },
+        {
+          "type": "dead-stone-proposal",
+          "moveNumber": 5,
+          "color": "black",
+          "candidates": [
+            {
+              "column": 9,
+              "row": 9
+            }
+          ]
+        },
+        {
+          "type": "dispute",
+          "moveNumber": 6,
+          "color": "white"
+        }
+      ]
+    },
+    "stones": [
+      {
+        "color": "black",
+        "point": {
+          "column": 5,
+          "row": 5
+        }
+      },
+      {
+        "color": "white",
+        "point": {
+          "column": 9,
+          "row": 9
+        }
+      }
+    ]
   }
 ]

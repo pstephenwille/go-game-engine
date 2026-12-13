@@ -1,9 +1,17 @@
 import gameplayProblem from "@pstephenwille/go-game-domain/contracts/gameplay/schemas/gameplay-problem.schema.json";
-import { type GameRecord, loadEngine } from "@pstephenwille/go-game-engine";
+import {
+  type GameRecord,
+  loadEngine,
+  type Move,
+  type Stone,
+} from "@pstephenwille/go-game-engine";
 import { describe, expect, test } from "vitest";
 import boards from "../test-cases/boards.json";
+import connectedStones from "../test-cases/connected-stones.json";
 import corruptGameRecords from "../test-cases/corrupt-game-records.json";
+import dueMoves from "../test-cases/due-moves.json";
 import gameEnds from "../test-cases/game-ends.json";
+import moveChecks from "../test-cases/move-checks.json";
 import placements from "../test-cases/placements.json";
 import scores from "../test-cases/scores.json";
 
@@ -15,8 +23,34 @@ const engine = await loadEngine();
 
 describe("a Placement", () => {
   test.each(placements)("$name: $problem", ({ gameRecord, point, problem }) => {
-    expect(engine.checkPlacement(gameRecord as GameRecord, point) ?? null).toBe(
+    const placement: Move = { type: "placement", point };
+    expect(engine.checkMove(gameRecord as GameRecord, placement) ?? null).toBe(
       problem,
+    );
+  });
+});
+
+describe("any Move", () => {
+  test.each(moveChecks)("$name: $problem", ({ gameRecord, move, problem }) => {
+    expect(
+      engine.checkMove(gameRecord as GameRecord, move as Move) ?? null,
+    ).toBe(problem);
+  });
+});
+
+describe("the Move that is due", () => {
+  test.each(dueMoves)("$name: $dueMove", ({ gameRecord, dueMove }) => {
+    expect(engine.dueMove(gameRecord as GameRecord) ?? null).toBe(dueMove);
+  });
+});
+
+describe("the Stones connected to a Point", () => {
+  test.each(connectedStones)("$name", ({ gameRecord, point, stones }) => {
+    expect(
+      engine.connectedStones(gameRecord as GameRecord, point),
+    ).toHaveLength(stones.length);
+    expect(engine.connectedStones(gameRecord as GameRecord, point)).toEqual(
+      expect.arrayContaining(stones as Stone[]),
     );
   });
 });
@@ -41,19 +75,27 @@ describe("the score", () => {
 
 describe("a corrupt Game Record is an error", () => {
   test.each(corruptGameRecords)("$name", ({ gameRecord, error }) => {
-    const checkNextPlacement = () =>
-      engine.checkPlacement(gameRecord as GameRecord, { column: 1, row: 1 });
-    expect(checkNextPlacement).toThrow(error);
+    const checkNextPass = () =>
+      engine.checkMove(gameRecord as GameRecord, { type: "pass" });
+    expect(checkNextPass).toThrow(error);
   });
 });
 
 test("every problem code is one the contract defines", () => {
-  const reportedCodes = placements
-    .map(({ gameRecord, point }) =>
-      engine.checkPlacement(gameRecord as GameRecord, point),
+  const reportedCodes = moveChecks
+    .map(({ gameRecord, move }) =>
+      engine.checkMove(gameRecord as GameRecord, move as Move),
+    )
+    .concat(
+      placements.map(({ gameRecord, point }) =>
+        engine.checkMove(gameRecord as GameRecord, {
+          type: "placement",
+          point,
+        }),
+      ),
     )
     .filter((code) => code !== undefined);
-  expect(new Set(reportedCodes).size).toBe(5);
+  expect(new Set(reportedCodes).size).toBe(11);
   expect(gameplayProblem.properties.code.enum).toEqual(
     expect.arrayContaining(reportedCodes),
   );
@@ -64,17 +106,14 @@ test("there are domain fixtures to replay", () => {
 });
 
 test.each(Object.entries(domainFixtures))(
-  "every Placement in %s is legal",
+  "every Move in %s is legal",
   (_, gameRecord) => {
     gameRecord.moves.forEach((nextMove, index) => {
-      if (nextMove.type !== "placement") return;
       const recordSoFar = {
         ...gameRecord,
         moves: gameRecord.moves.slice(0, index),
       };
-      expect(
-        engine.checkPlacement(recordSoFar, nextMove.point),
-      ).toBeUndefined();
+      expect(engine.checkMove(recordSoFar, nextMove)).toBeUndefined();
     });
   },
 );

@@ -1,0 +1,1577 @@
+[
+  {
+    "name": "Pass while playing",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": []
+    },
+    "move": {
+      "type": "pass"
+    },
+    "problem": null
+  },
+  {
+    "name": "Resignation while playing",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": []
+    },
+    "move": {
+      "type": "resignation"
+    },
+    "problem": null
+  },
+  {
+    "name": "Placement while playing",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": []
+    },
+    "move": {
+      "type": "placement",
+      "point": {
+        "column": 5,
+        "row": 5
+      }
+    },
+    "problem": null
+  },
+  {
+    "name": "illegal Placement while playing",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "placement",
+          "moveNumber": 1,
+          "color": "black",
+          "point": {
+            "column": 5,
+            "row": 5
+          }
+        }
+      ]
+    },
+    "move": {
+      "type": "placement",
+      "point": {
+        "column": 5,
+        "row": 5
+      }
+    },
+    "problem": "point-occupied"
+  },
+  {
+    "name": "Dead Stone Proposal while playing",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "placement",
+          "moveNumber": 1,
+          "color": "black",
+          "point": {
+            "column": 5,
+            "row": 5
+          }
+        },
+        {
+          "type": "pass",
+          "moveNumber": 2,
+          "color": "white"
+        }
+      ]
+    },
+    "move": {
+      "type": "dead-stone-proposal",
+      "candidates": [
+        {
+          "column": 5,
+          "row": 5
+        }
+      ]
+    },
+    "problem": "no-dead-stone-proposal-due"
+  },
+  {
+    "name": "Acceptance while playing",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "placement",
+          "moveNumber": 1,
+          "color": "black",
+          "point": {
+            "column": 5,
+            "row": 5
+          }
+        }
+      ]
+    },
+    "move": {
+      "type": "acceptance"
+    },
+    "problem": "no-dead-stone-proposal"
+  },
+  {
+    "name": "Dispute while playing",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "placement",
+          "moveNumber": 1,
+          "color": "black",
+          "point": {
+            "column": 5,
+            "row": 5
+          }
+        }
+      ]
+    },
+    "move": {
+      "type": "dispute"
+    },
+    "problem": "no-dead-stone-proposal"
+  },
+  {
+    "name": "Dead Stone Proposal when due",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "placement",
+          "moveNumber": 1,
+          "color": "black",
+          "point": {
+            "column": 1,
+            "row": 1
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 2,
+          "color": "white",
+          "point": {
+            "column": 9,
+            "row": 9
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 3,
+          "color": "black",
+          "point": {
+            "column": 1,
+            "row": 2
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 4,
+          "color": "white",
+          "point": {
+            "column": 9,
+            "row": 8
+          }
+        },
+        {
+          "type": "pass",
+          "moveNumber": 5,
+          "color": "black"
+        },
+        {
+          "type": "pass",
+          "moveNumber": 6,
+          "color": "white"
+        }
+      ]
+    },
+    "move": {
+      "type": "dead-stone-proposal",
+      "candidates": [
+        {
+          "column": 9,
+          "row": 9
+        }
+      ]
+    },
+    "problem": null
+  },
+  {
+    "name": "Dead Stone Proposal with no candidates",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "placement",
+          "moveNumber": 1,
+          "color": "black",
+          "point": {
+            "column": 1,
+            "row": 1
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 2,
+          "color": "white",
+          "point": {
+            "column": 9,
+            "row": 9
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 3,
+          "color": "black",
+          "point": {
+            "column": 1,
+            "row": 2
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 4,
+          "color": "white",
+          "point": {
+            "column": 9,
+            "row": 8
+          }
+        },
+        {
+          "type": "pass",
+          "moveNumber": 5,
+          "color": "black"
+        },
+        {
+          "type": "pass",
+          "moveNumber": 6,
+          "color": "white"
+        }
+      ]
+    },
+    "move": {
+      "type": "dead-stone-proposal",
+      "candidates": []
+    },
+    "problem": null
+  },
+  {
+    "name": "Dead Stone Proposal identifying a whole group",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "placement",
+          "moveNumber": 1,
+          "color": "black",
+          "point": {
+            "column": 1,
+            "row": 1
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 2,
+          "color": "white",
+          "point": {
+            "column": 9,
+            "row": 9
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 3,
+          "color": "black",
+          "point": {
+            "column": 1,
+            "row": 2
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 4,
+          "color": "white",
+          "point": {
+            "column": 9,
+            "row": 8
+          }
+        },
+        {
+          "type": "pass",
+          "moveNumber": 5,
+          "color": "black"
+        },
+        {
+          "type": "pass",
+          "moveNumber": 6,
+          "color": "white"
+        }
+      ]
+    },
+    "move": {
+      "type": "dead-stone-proposal",
+      "candidates": [
+        {
+          "column": 9,
+          "row": 9
+        },
+        {
+          "column": 9,
+          "row": 8
+        }
+      ]
+    },
+    "problem": null
+  },
+  {
+    "name": "candidate off the Board",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "placement",
+          "moveNumber": 1,
+          "color": "black",
+          "point": {
+            "column": 1,
+            "row": 1
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 2,
+          "color": "white",
+          "point": {
+            "column": 9,
+            "row": 9
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 3,
+          "color": "black",
+          "point": {
+            "column": 1,
+            "row": 2
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 4,
+          "color": "white",
+          "point": {
+            "column": 9,
+            "row": 8
+          }
+        },
+        {
+          "type": "pass",
+          "moveNumber": 5,
+          "color": "black"
+        },
+        {
+          "type": "pass",
+          "moveNumber": 6,
+          "color": "white"
+        }
+      ]
+    },
+    "move": {
+      "type": "dead-stone-proposal",
+      "candidates": [
+        {
+          "column": 10,
+          "row": 9
+        }
+      ]
+    },
+    "problem": "point-off-board"
+  },
+  {
+    "name": "candidate on an empty Point",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "placement",
+          "moveNumber": 1,
+          "color": "black",
+          "point": {
+            "column": 1,
+            "row": 1
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 2,
+          "color": "white",
+          "point": {
+            "column": 9,
+            "row": 9
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 3,
+          "color": "black",
+          "point": {
+            "column": 1,
+            "row": 2
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 4,
+          "color": "white",
+          "point": {
+            "column": 9,
+            "row": 8
+          }
+        },
+        {
+          "type": "pass",
+          "moveNumber": 5,
+          "color": "black"
+        },
+        {
+          "type": "pass",
+          "moveNumber": 6,
+          "color": "white"
+        }
+      ]
+    },
+    "move": {
+      "type": "dead-stone-proposal",
+      "candidates": [
+        {
+          "column": 5,
+          "row": 5
+        }
+      ]
+    },
+    "problem": "point-empty"
+  },
+  {
+    "name": "candidate holding a Black Stone",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "placement",
+          "moveNumber": 1,
+          "color": "black",
+          "point": {
+            "column": 1,
+            "row": 1
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 2,
+          "color": "white",
+          "point": {
+            "column": 9,
+            "row": 9
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 3,
+          "color": "black",
+          "point": {
+            "column": 1,
+            "row": 2
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 4,
+          "color": "white",
+          "point": {
+            "column": 9,
+            "row": 8
+          }
+        },
+        {
+          "type": "pass",
+          "moveNumber": 5,
+          "color": "black"
+        },
+        {
+          "type": "pass",
+          "moveNumber": 6,
+          "color": "white"
+        }
+      ]
+    },
+    "move": {
+      "type": "dead-stone-proposal",
+      "candidates": [
+        {
+          "column": 1,
+          "row": 1
+        }
+      ]
+    },
+    "problem": "own-stone"
+  },
+  {
+    "name": "Pass when a Dead Stone Proposal is due",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "placement",
+          "moveNumber": 1,
+          "color": "black",
+          "point": {
+            "column": 1,
+            "row": 1
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 2,
+          "color": "white",
+          "point": {
+            "column": 9,
+            "row": 9
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 3,
+          "color": "black",
+          "point": {
+            "column": 1,
+            "row": 2
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 4,
+          "color": "white",
+          "point": {
+            "column": 9,
+            "row": 8
+          }
+        },
+        {
+          "type": "pass",
+          "moveNumber": 5,
+          "color": "black"
+        },
+        {
+          "type": "pass",
+          "moveNumber": 6,
+          "color": "white"
+        }
+      ]
+    },
+    "move": {
+      "type": "pass"
+    },
+    "problem": "dead-stone-proposal-due"
+  },
+  {
+    "name": "Placement when a Dead Stone Proposal is due",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "placement",
+          "moveNumber": 1,
+          "color": "black",
+          "point": {
+            "column": 1,
+            "row": 1
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 2,
+          "color": "white",
+          "point": {
+            "column": 9,
+            "row": 9
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 3,
+          "color": "black",
+          "point": {
+            "column": 1,
+            "row": 2
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 4,
+          "color": "white",
+          "point": {
+            "column": 9,
+            "row": 8
+          }
+        },
+        {
+          "type": "pass",
+          "moveNumber": 5,
+          "color": "black"
+        },
+        {
+          "type": "pass",
+          "moveNumber": 6,
+          "color": "white"
+        }
+      ]
+    },
+    "move": {
+      "type": "placement",
+      "point": {
+        "column": 5,
+        "row": 5
+      }
+    },
+    "problem": "dead-stone-proposal-due"
+  },
+  {
+    "name": "Acceptance when a Dead Stone Proposal is due",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "placement",
+          "moveNumber": 1,
+          "color": "black",
+          "point": {
+            "column": 1,
+            "row": 1
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 2,
+          "color": "white",
+          "point": {
+            "column": 9,
+            "row": 9
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 3,
+          "color": "black",
+          "point": {
+            "column": 1,
+            "row": 2
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 4,
+          "color": "white",
+          "point": {
+            "column": 9,
+            "row": 8
+          }
+        },
+        {
+          "type": "pass",
+          "moveNumber": 5,
+          "color": "black"
+        },
+        {
+          "type": "pass",
+          "moveNumber": 6,
+          "color": "white"
+        }
+      ]
+    },
+    "move": {
+      "type": "acceptance"
+    },
+    "problem": "no-dead-stone-proposal"
+  },
+  {
+    "name": "Resignation when a Dead Stone Proposal is due",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "placement",
+          "moveNumber": 1,
+          "color": "black",
+          "point": {
+            "column": 1,
+            "row": 1
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 2,
+          "color": "white",
+          "point": {
+            "column": 9,
+            "row": 9
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 3,
+          "color": "black",
+          "point": {
+            "column": 1,
+            "row": 2
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 4,
+          "color": "white",
+          "point": {
+            "column": 9,
+            "row": 8
+          }
+        },
+        {
+          "type": "pass",
+          "moveNumber": 5,
+          "color": "black"
+        },
+        {
+          "type": "pass",
+          "moveNumber": 6,
+          "color": "white"
+        }
+      ]
+    },
+    "move": {
+      "type": "resignation"
+    },
+    "problem": null
+  },
+  {
+    "name": "Acceptance when an answer is due",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "placement",
+          "moveNumber": 1,
+          "color": "black",
+          "point": {
+            "column": 1,
+            "row": 1
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 2,
+          "color": "white",
+          "point": {
+            "column": 9,
+            "row": 9
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 3,
+          "color": "black",
+          "point": {
+            "column": 1,
+            "row": 2
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 4,
+          "color": "white",
+          "point": {
+            "column": 9,
+            "row": 8
+          }
+        },
+        {
+          "type": "pass",
+          "moveNumber": 5,
+          "color": "black"
+        },
+        {
+          "type": "pass",
+          "moveNumber": 6,
+          "color": "white"
+        },
+        {
+          "type": "dead-stone-proposal",
+          "moveNumber": 7,
+          "color": "black",
+          "candidates": [
+            {
+              "column": 9,
+              "row": 9
+            }
+          ]
+        }
+      ]
+    },
+    "move": {
+      "type": "acceptance"
+    },
+    "problem": null
+  },
+  {
+    "name": "Dispute when an answer is due",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "placement",
+          "moveNumber": 1,
+          "color": "black",
+          "point": {
+            "column": 1,
+            "row": 1
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 2,
+          "color": "white",
+          "point": {
+            "column": 9,
+            "row": 9
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 3,
+          "color": "black",
+          "point": {
+            "column": 1,
+            "row": 2
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 4,
+          "color": "white",
+          "point": {
+            "column": 9,
+            "row": 8
+          }
+        },
+        {
+          "type": "pass",
+          "moveNumber": 5,
+          "color": "black"
+        },
+        {
+          "type": "pass",
+          "moveNumber": 6,
+          "color": "white"
+        },
+        {
+          "type": "dead-stone-proposal",
+          "moveNumber": 7,
+          "color": "black",
+          "candidates": [
+            {
+              "column": 9,
+              "row": 9
+            }
+          ]
+        }
+      ]
+    },
+    "move": {
+      "type": "dispute"
+    },
+    "problem": null
+  },
+  {
+    "name": "Resignation when an answer is due",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "placement",
+          "moveNumber": 1,
+          "color": "black",
+          "point": {
+            "column": 1,
+            "row": 1
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 2,
+          "color": "white",
+          "point": {
+            "column": 9,
+            "row": 9
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 3,
+          "color": "black",
+          "point": {
+            "column": 1,
+            "row": 2
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 4,
+          "color": "white",
+          "point": {
+            "column": 9,
+            "row": 8
+          }
+        },
+        {
+          "type": "pass",
+          "moveNumber": 5,
+          "color": "black"
+        },
+        {
+          "type": "pass",
+          "moveNumber": 6,
+          "color": "white"
+        },
+        {
+          "type": "dead-stone-proposal",
+          "moveNumber": 7,
+          "color": "black",
+          "candidates": [
+            {
+              "column": 9,
+              "row": 9
+            }
+          ]
+        }
+      ]
+    },
+    "move": {
+      "type": "resignation"
+    },
+    "problem": null
+  },
+  {
+    "name": "Pass when an answer is due",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "placement",
+          "moveNumber": 1,
+          "color": "black",
+          "point": {
+            "column": 1,
+            "row": 1
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 2,
+          "color": "white",
+          "point": {
+            "column": 9,
+            "row": 9
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 3,
+          "color": "black",
+          "point": {
+            "column": 1,
+            "row": 2
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 4,
+          "color": "white",
+          "point": {
+            "column": 9,
+            "row": 8
+          }
+        },
+        {
+          "type": "pass",
+          "moveNumber": 5,
+          "color": "black"
+        },
+        {
+          "type": "pass",
+          "moveNumber": 6,
+          "color": "white"
+        },
+        {
+          "type": "dead-stone-proposal",
+          "moveNumber": 7,
+          "color": "black",
+          "candidates": [
+            {
+              "column": 9,
+              "row": 9
+            }
+          ]
+        }
+      ]
+    },
+    "move": {
+      "type": "pass"
+    },
+    "problem": "answer-due"
+  },
+  {
+    "name": "Placement when an answer is due",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "placement",
+          "moveNumber": 1,
+          "color": "black",
+          "point": {
+            "column": 1,
+            "row": 1
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 2,
+          "color": "white",
+          "point": {
+            "column": 9,
+            "row": 9
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 3,
+          "color": "black",
+          "point": {
+            "column": 1,
+            "row": 2
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 4,
+          "color": "white",
+          "point": {
+            "column": 9,
+            "row": 8
+          }
+        },
+        {
+          "type": "pass",
+          "moveNumber": 5,
+          "color": "black"
+        },
+        {
+          "type": "pass",
+          "moveNumber": 6,
+          "color": "white"
+        },
+        {
+          "type": "dead-stone-proposal",
+          "moveNumber": 7,
+          "color": "black",
+          "candidates": [
+            {
+              "column": 9,
+              "row": 9
+            }
+          ]
+        }
+      ]
+    },
+    "move": {
+      "type": "placement",
+      "point": {
+        "column": 5,
+        "row": 5
+      }
+    },
+    "problem": "answer-due"
+  },
+  {
+    "name": "Dead Stone Proposal when an answer is due",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "placement",
+          "moveNumber": 1,
+          "color": "black",
+          "point": {
+            "column": 1,
+            "row": 1
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 2,
+          "color": "white",
+          "point": {
+            "column": 9,
+            "row": 9
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 3,
+          "color": "black",
+          "point": {
+            "column": 1,
+            "row": 2
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 4,
+          "color": "white",
+          "point": {
+            "column": 9,
+            "row": 8
+          }
+        },
+        {
+          "type": "pass",
+          "moveNumber": 5,
+          "color": "black"
+        },
+        {
+          "type": "pass",
+          "moveNumber": 6,
+          "color": "white"
+        },
+        {
+          "type": "dead-stone-proposal",
+          "moveNumber": 7,
+          "color": "black",
+          "candidates": [
+            {
+              "column": 9,
+              "row": 9
+            }
+          ]
+        }
+      ]
+    },
+    "move": {
+      "type": "dead-stone-proposal",
+      "candidates": [
+        {
+          "column": 1,
+          "row": 1
+        }
+      ]
+    },
+    "problem": "answer-due"
+  },
+  {
+    "name": "Placement after a Dispute",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "placement",
+          "moveNumber": 1,
+          "color": "black",
+          "point": {
+            "column": 1,
+            "row": 1
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 2,
+          "color": "white",
+          "point": {
+            "column": 9,
+            "row": 9
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 3,
+          "color": "black",
+          "point": {
+            "column": 1,
+            "row": 2
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 4,
+          "color": "white",
+          "point": {
+            "column": 9,
+            "row": 8
+          }
+        },
+        {
+          "type": "pass",
+          "moveNumber": 5,
+          "color": "black"
+        },
+        {
+          "type": "pass",
+          "moveNumber": 6,
+          "color": "white"
+        },
+        {
+          "type": "dead-stone-proposal",
+          "moveNumber": 7,
+          "color": "black",
+          "candidates": [
+            {
+              "column": 9,
+              "row": 9
+            }
+          ]
+        },
+        {
+          "type": "dispute",
+          "moveNumber": 8,
+          "color": "white"
+        }
+      ]
+    },
+    "move": {
+      "type": "placement",
+      "point": {
+        "column": 5,
+        "row": 5
+      }
+    },
+    "problem": null
+  },
+  {
+    "name": "Dead Stone Proposal after a Dispute",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "placement",
+          "moveNumber": 1,
+          "color": "black",
+          "point": {
+            "column": 1,
+            "row": 1
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 2,
+          "color": "white",
+          "point": {
+            "column": 9,
+            "row": 9
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 3,
+          "color": "black",
+          "point": {
+            "column": 1,
+            "row": 2
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 4,
+          "color": "white",
+          "point": {
+            "column": 9,
+            "row": 8
+          }
+        },
+        {
+          "type": "pass",
+          "moveNumber": 5,
+          "color": "black"
+        },
+        {
+          "type": "pass",
+          "moveNumber": 6,
+          "color": "white"
+        },
+        {
+          "type": "dead-stone-proposal",
+          "moveNumber": 7,
+          "color": "black",
+          "candidates": [
+            {
+              "column": 9,
+              "row": 9
+            }
+          ]
+        },
+        {
+          "type": "dispute",
+          "moveNumber": 8,
+          "color": "white"
+        }
+      ]
+    },
+    "move": {
+      "type": "dead-stone-proposal",
+      "candidates": [
+        {
+          "column": 9,
+          "row": 9
+        }
+      ]
+    },
+    "problem": "no-dead-stone-proposal-due"
+  },
+  {
+    "name": "Dead Stone Proposal after the final Passes",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "placement",
+          "moveNumber": 1,
+          "color": "black",
+          "point": {
+            "column": 1,
+            "row": 1
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 2,
+          "color": "white",
+          "point": {
+            "column": 9,
+            "row": 9
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 3,
+          "color": "black",
+          "point": {
+            "column": 1,
+            "row": 2
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 4,
+          "color": "white",
+          "point": {
+            "column": 9,
+            "row": 8
+          }
+        },
+        {
+          "type": "pass",
+          "moveNumber": 5,
+          "color": "black"
+        },
+        {
+          "type": "pass",
+          "moveNumber": 6,
+          "color": "white"
+        },
+        {
+          "type": "dead-stone-proposal",
+          "moveNumber": 7,
+          "color": "black",
+          "candidates": [
+            {
+              "column": 9,
+              "row": 9
+            }
+          ]
+        },
+        {
+          "type": "dispute",
+          "moveNumber": 8,
+          "color": "white"
+        },
+        {
+          "type": "pass",
+          "moveNumber": 9,
+          "color": "black"
+        },
+        {
+          "type": "pass",
+          "moveNumber": 10,
+          "color": "white"
+        }
+      ]
+    },
+    "move": {
+      "type": "dead-stone-proposal",
+      "candidates": [
+        {
+          "column": 9,
+          "row": 9
+        }
+      ]
+    },
+    "problem": "game-ended"
+  },
+  {
+    "name": "Pass after an Acceptance",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "placement",
+          "moveNumber": 1,
+          "color": "black",
+          "point": {
+            "column": 1,
+            "row": 1
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 2,
+          "color": "white",
+          "point": {
+            "column": 9,
+            "row": 9
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 3,
+          "color": "black",
+          "point": {
+            "column": 1,
+            "row": 2
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 4,
+          "color": "white",
+          "point": {
+            "column": 9,
+            "row": 8
+          }
+        },
+        {
+          "type": "pass",
+          "moveNumber": 5,
+          "color": "black"
+        },
+        {
+          "type": "pass",
+          "moveNumber": 6,
+          "color": "white"
+        },
+        {
+          "type": "dead-stone-proposal",
+          "moveNumber": 7,
+          "color": "black",
+          "candidates": [
+            {
+              "column": 9,
+              "row": 9
+            }
+          ]
+        },
+        {
+          "type": "acceptance",
+          "moveNumber": 8,
+          "color": "white"
+        }
+      ]
+    },
+    "move": {
+      "type": "pass"
+    },
+    "problem": "game-ended"
+  },
+  {
+    "name": "Dispute after an Acceptance",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "placement",
+          "moveNumber": 1,
+          "color": "black",
+          "point": {
+            "column": 1,
+            "row": 1
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 2,
+          "color": "white",
+          "point": {
+            "column": 9,
+            "row": 9
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 3,
+          "color": "black",
+          "point": {
+            "column": 1,
+            "row": 2
+          }
+        },
+        {
+          "type": "placement",
+          "moveNumber": 4,
+          "color": "white",
+          "point": {
+            "column": 9,
+            "row": 8
+          }
+        },
+        {
+          "type": "pass",
+          "moveNumber": 5,
+          "color": "black"
+        },
+        {
+          "type": "pass",
+          "moveNumber": 6,
+          "color": "white"
+        },
+        {
+          "type": "dead-stone-proposal",
+          "moveNumber": 7,
+          "color": "black",
+          "candidates": [
+            {
+              "column": 9,
+              "row": 9
+            }
+          ]
+        },
+        {
+          "type": "acceptance",
+          "moveNumber": 8,
+          "color": "white"
+        }
+      ]
+    },
+    "move": {
+      "type": "dispute"
+    },
+    "problem": "game-ended"
+  }
+]
