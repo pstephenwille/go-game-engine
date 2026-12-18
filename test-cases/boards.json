@@ -893,7 +893,7 @@
     ]
   },
   {
-    "name": "a Stone captured in the far corner of a 19×19 Board",
+    "name": "a Stone captured in the far corner of a 19\u00d719 Board",
     "gameRecord": {
       "boardSize": 19,
       "moves": [
@@ -944,7 +944,7 @@
     ]
   },
   {
-    "name": "a Stone captured at the edge of a 13×13 Board",
+    "name": "a Stone captured at the edge of a 13\u00d713 Board",
     "gameRecord": {
       "boardSize": 13,
       "moves": [
@@ -1151,6 +1151,192 @@
         "point": {
           "column": 9,
           "row": 9
+        }
+      }
+    ]
+  },
+  {
+    "name": "Black disputes White's candidates, so no Stones come off",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "placement",
+          "point": {
+            "column": 5,
+            "row": 5
+          },
+          "moveNumber": 1,
+          "color": "black"
+        },
+        {
+          "type": "placement",
+          "point": {
+            "column": 9,
+            "row": 9
+          },
+          "moveNumber": 2,
+          "color": "white"
+        },
+        {
+          "type": "placement",
+          "point": {
+            "column": 1,
+            "row": 1
+          },
+          "moveNumber": 3,
+          "color": "black"
+        },
+        {
+          "type": "pass",
+          "moveNumber": 4,
+          "color": "white"
+        },
+        {
+          "type": "pass",
+          "moveNumber": 5,
+          "color": "black"
+        },
+        {
+          "type": "pass",
+          "moveNumber": 6,
+          "color": "white"
+        },
+        {
+          "type": "dead-stone-proposal",
+          "candidates": [
+            {
+              "column": 9,
+              "row": 9
+            }
+          ],
+          "moveNumber": 7,
+          "color": "black"
+        },
+        {
+          "type": "acceptance",
+          "candidates": [
+            {
+              "column": 5,
+              "row": 5
+            }
+          ],
+          "moveNumber": 8,
+          "color": "white"
+        },
+        {
+          "type": "dispute",
+          "moveNumber": 9,
+          "color": "black"
+        }
+      ]
+    },
+    "stones": [
+      {
+        "color": "black",
+        "point": {
+          "column": 5,
+          "row": 5
+        }
+      },
+      {
+        "color": "white",
+        "point": {
+          "column": 9,
+          "row": 9
+        }
+      },
+      {
+        "color": "black",
+        "point": {
+          "column": 1,
+          "row": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "Black accepts White's candidates, so both Players' candidates come off",
+    "gameRecord": {
+      "boardSize": 9,
+      "moves": [
+        {
+          "type": "placement",
+          "point": {
+            "column": 5,
+            "row": 5
+          },
+          "moveNumber": 1,
+          "color": "black"
+        },
+        {
+          "type": "placement",
+          "point": {
+            "column": 9,
+            "row": 9
+          },
+          "moveNumber": 2,
+          "color": "white"
+        },
+        {
+          "type": "placement",
+          "point": {
+            "column": 1,
+            "row": 1
+          },
+          "moveNumber": 3,
+          "color": "black"
+        },
+        {
+          "type": "pass",
+          "moveNumber": 4,
+          "color": "white"
+        },
+        {
+          "type": "pass",
+          "moveNumber": 5,
+          "color": "black"
+        },
+        {
+          "type": "pass",
+          "moveNumber": 6,
+          "color": "white"
+        },
+        {
+          "type": "dead-stone-proposal",
+          "candidates": [
+            {
+              "column": 9,
+              "row": 9
+            }
+          ],
+          "moveNumber": 7,
+          "color": "black"
+        },
+        {
+          "type": "acceptance",
+          "candidates": [
+            {
+              "column": 5,
+              "row": 5
+            }
+          ],
+          "moveNumber": 8,
+          "color": "white"
+        },
+        {
+          "type": "acceptance",
+          "moveNumber": 9,
+          "color": "black"
+        }
+      ]
+    },
+    "stones": [
+      {
+        "color": "black",
+        "point": {
+          "column": 1,
+          "row": 1
         }
       }
     ]

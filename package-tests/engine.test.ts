@@ -8,6 +8,7 @@ import {
 import { describe, expect, test } from "vitest";
 import boards from "../test-cases/boards.json";
 import captureCounts from "../test-cases/captures.json";
+import colorsToMove from "../test-cases/colors-to-move.json";
 import connectedStones from "../test-cases/connected-stones.json";
 import corruptGameRecords from "../test-cases/corrupt-game-records.json";
 import dueMoves from "../test-cases/due-moves.json";
@@ -37,6 +38,15 @@ describe("any Move", () => {
       engine.checkMove(gameRecord as GameRecord, move as Move) ?? null,
     ).toBe(problem);
   });
+});
+
+describe("whose Turn it is", () => {
+  test.each(colorsToMove)(
+    "$name: $colorToMove",
+    ({ gameRecord, colorToMove }) => {
+      expect(engine.colorToMove(gameRecord as GameRecord)).toBe(colorToMove);
+    },
+  );
 });
 
 describe("the Move that is due", () => {
@@ -102,7 +112,7 @@ test("every problem code is one the contract defines", () => {
       ),
     )
     .filter((code) => code !== undefined);
-  expect(new Set(reportedCodes).size).toBe(11);
+  expect(new Set(reportedCodes).size).toBe(12);
   expect(gameplayProblem.properties.code.enum).toEqual(
     expect.arrayContaining(reportedCodes),
   );

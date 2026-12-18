@@ -10,17 +10,6 @@ pub enum Color {
 }
 
 impl Color {
-    /// Black moves first and the turns alternate, so the number of Moves
-    /// already made settles whose turn it is.
-    #[must_use]
-    pub fn to_move_after(move_count: usize) -> Self {
-        if move_count.is_multiple_of(2) {
-            Self::Black
-        } else {
-            Self::White
-        }
-    }
-
     #[must_use]
     pub fn opponent(self) -> Self {
         match self {
