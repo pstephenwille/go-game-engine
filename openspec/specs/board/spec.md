@@ -8,7 +8,7 @@ Works out which Stones are on the Board from a Game Record, so that anything sho
 
 ### Requirement: Report the Stones on the Board
 
-The engine SHALL report every Stone on the Board after a Game Record's Moves, each with its Point and Color. Black places first, and the Colors alternate.
+The engine SHALL report every Stone on the Board after a Game Record's Moves, each with its Point and Color. Black places first, and the Colors alternate, except that every Dispute gives Black the next Turn.
 
 #### Scenario: No Moves
 

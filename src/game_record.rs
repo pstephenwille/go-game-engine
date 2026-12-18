@@ -10,11 +10,19 @@ pub struct GameRecord {
 #[derive(Debug, Deserialize)]
 #[serde(tag = "type", rename_all = "kebab-case")]
 pub enum Move {
-    Placement { point: Point },
+    Placement {
+        point: Point,
+    },
     Pass,
     Resignation,
-    DeadStoneProposal { candidates: Vec<Point> },
-    Acceptance,
+    DeadStoneProposal {
+        candidates: Vec<Point>,
+    },
+    /// Only White's Acceptance of a Dead Stone Proposal may carry candidates.
+    Acceptance {
+        #[serde(default)]
+        candidates: Vec<Point>,
+    },
     Dispute,
 }
 

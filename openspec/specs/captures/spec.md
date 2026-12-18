@@ -22,7 +22,7 @@ The engine SHALL report, for each Color, how many of the other Player's Stones i
 
 ### Requirement: Leave Dead Stones out
 
-Dead Stones removed by an Acceptance SHALL NOT count as captured.
+Dead Stones removed by agreement SHALL NOT count as captured.
 
 #### Scenario: Accepted Dead Stone
 

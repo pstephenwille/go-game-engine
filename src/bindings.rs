@@ -11,6 +11,12 @@ pub fn check_move(game_record: JsValue, next_move: JsValue) -> Result<Option<Str
     Ok(problem.map(|problem| problem.code().to_owned()))
 }
 
+#[wasm_bindgen(js_name = colorToMove)]
+pub fn color_to_move(game_record: JsValue) -> Result<JsValue, JsError> {
+    let color = crate::color_to_move(&read_game_record(game_record)?)?;
+    Ok(serde_wasm_bindgen::to_value(&color)?)
+}
+
 #[wasm_bindgen(js_name = dueMove)]
 pub fn due_move(game_record: JsValue) -> Result<JsValue, JsError> {
     let due_move = crate::due_move(&read_game_record(game_record)?)?;

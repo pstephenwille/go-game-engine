@@ -1,6 +1,7 @@
 import {
   captures,
   checkMove,
+  colorToMove,
   connectedStones,
   dueMove,
   gameEnd,
@@ -34,6 +35,8 @@ export interface DeadStoneProposal {
 
 export interface Acceptance {
   type: "acceptance";
+  /** Only on White's Acceptance of a Dead Stone Proposal: Points of Black Stones. */
+  candidates?: readonly Point[];
 }
 
 export interface Dispute {
@@ -70,7 +73,8 @@ export type MoveProblem =
   | "dead-stone-proposal-due"
   | "answer-due"
   | "no-dead-stone-proposal-due"
-  | "no-dead-stone-proposal"
+  | "no-candidates-to-answer"
+  | "candidates-not-allowed"
   | "point-empty"
   | "own-stone";
 
@@ -100,13 +104,15 @@ export interface Score {
   komi: number;
   winner: Color;
   margin: number;
-  /** Removed from the Board by an Acceptance. */
+  /** Removed from the Board when the last candidates are accepted. */
   deadStones: Point[];
 }
 
 export interface Engine {
-  /** Checks a Move by the Player whose turn it is. */
+  /** Checks a Move by the Player whose Turn it is. */
   checkMove(gameRecord: GameRecord, move: Move): MoveProblem | undefined;
+  /** Turns alternate, except that every Dispute gives Black the next Turn. */
+  colorToMove(gameRecord: GameRecord): Color;
   /** Undefined when any Move may be made, or the Game has ended. */
   dueMove(gameRecord: GameRecord): DueMove | undefined;
   stonesOnBoard(gameRecord: GameRecord): Stone[];
@@ -122,6 +128,7 @@ export interface Engine {
 export const engine: Engine = {
   checkMove: (gameRecord, move) =>
     checkMove(gameRecord, move) as MoveProblem | undefined,
+  colorToMove: (gameRecord) => colorToMove(gameRecord) as Color,
   dueMove: (gameRecord) => dueMove(gameRecord) as DueMove | undefined,
   stonesOnBoard: (gameRecord) => stonesOnBoard(gameRecord) as Stone[],
   connectedStones: (gameRecord, point) =>

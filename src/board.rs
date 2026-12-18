@@ -16,7 +16,8 @@ pub enum MoveProblem {
     DeadStoneProposalDue,
     AnswerDue,
     NoDeadStoneProposalDue,
-    NoDeadStoneProposal,
+    NoCandidatesToAnswer,
+    CandidatesNotAllowed,
     PointEmpty,
     OwnStone,
 }
@@ -33,7 +34,8 @@ impl MoveProblem {
             Self::DeadStoneProposalDue => "dead-stone-proposal-due",
             Self::AnswerDue => "answer-due",
             Self::NoDeadStoneProposalDue => "no-dead-stone-proposal-due",
-            Self::NoDeadStoneProposal => "no-dead-stone-proposal",
+            Self::NoCandidatesToAnswer => "no-candidates-to-answer",
+            Self::CandidatesNotAllowed => "candidates-not-allowed",
             Self::PointEmpty => "point-empty",
             Self::OwnStone => "own-stone",
         }
@@ -81,20 +83,20 @@ pub(crate) struct Replay {
     captures: Captures,
     states: Vec<GameState>,
     stage: Stage,
+    next_color: Color,
 }
 
 impl Replay {
     pub(crate) fn of(game_record: &GameRecord) -> Result<Self, CorruptGameRecord> {
         let mut replay = Self::start(game_record.board_size);
         for (index, next_move) in game_record.moves.iter().enumerate() {
-            let color = Color::to_move_after(index);
-            if let Some(problem) = replay.problem_with(next_move, color) {
+            if let Some(problem) = replay.problem_with(next_move) {
                 return Err(CorruptGameRecord {
                     move_number: index + 1,
                     problem,
                 });
             }
-            replay.make(next_move, color);
+            replay.make(next_move);
         }
         Ok(replay)
     }
@@ -107,28 +109,29 @@ impl Replay {
         Self {
             states: vec![GameState {
                 board: board.clone(),
-                next_color: Color::to_move_after(0),
+                next_color: Color::Black,
             }],
             board,
             dead_stones: Vec::new(),
             captures: Captures::default(),
             stage: Stage::START,
+            next_color: Color::Black,
         }
     }
 
     /// Makes a Move already found legal.
-    fn make(&mut self, next_move: &Move, color: Color) {
+    fn make(&mut self, next_move: &Move) {
+        let color = self.next_color;
+        self.next_color = color_after(next_move, color);
         if let Move::Placement { point } = next_move {
             self.place(Stone {
                 color,
                 point: *point,
             });
         } else {
-            self.give_turn_to(color.opponent());
+            self.give_turn_to(self.next_color);
         }
-        if let (Stage::AnswerDue { candidates }, Move::Acceptance) = (&self.stage, next_move) {
-            self.remove_dead_stones(candidates.clone());
-        }
+        self.remove_dead_stones(self.stage.dead_stones_accepted_by(next_move));
         self.stage = self.stage.after(next_move, color);
     }
 
@@ -145,19 +148,28 @@ impl Replay {
             .retain(|stone| !self.dead_stones.contains(stone));
     }
 
-    fn problem_with(&self, next_move: &Move, color: Color) -> Option<MoveProblem> {
+    fn problem_with(&self, next_move: &Move) -> Option<MoveProblem> {
+        let color = self.next_color;
         match (&self.stage, next_move) {
             (Stage::Ended(_), _) => Some(MoveProblem::GameEnded),
             (_, Move::Resignation)
-            | (Stage::AnswerDue { .. }, Move::Acceptance | Move::Dispute) => None,
-            (Stage::AnswerDue { .. }, _) => Some(MoveProblem::AnswerDue),
-            (Stage::ProposalDue, Move::DeadStoneProposal { candidates }) => {
+            | (Stage::WhitesAnswerDue { .. } | Stage::BlacksAnswerDue { .. }, Move::Dispute) => {
+                None
+            }
+            (Stage::ProposalDue, Move::DeadStoneProposal { candidates })
+            | (Stage::WhitesAnswerDue { .. }, Move::Acceptance { candidates }) => {
                 self.board.problem_with_candidates(candidates, color)
+            }
+            (Stage::BlacksAnswerDue { .. }, Move::Acceptance { candidates }) => {
+                (!candidates.is_empty()).then_some(MoveProblem::CandidatesNotAllowed)
+            }
+            (Stage::WhitesAnswerDue { .. } | Stage::BlacksAnswerDue { .. }, _) => {
+                Some(MoveProblem::AnswerDue)
             }
             (Stage::ProposalDue, Move::Placement { .. } | Move::Pass) => {
                 Some(MoveProblem::DeadStoneProposalDue)
             }
-            (_, Move::Acceptance | Move::Dispute) => Some(MoveProblem::NoDeadStoneProposal),
+            (_, Move::Acceptance { .. } | Move::Dispute) => Some(MoveProblem::NoCandidatesToAnswer),
             (_, Move::DeadStoneProposal { .. }) => Some(MoveProblem::NoDeadStoneProposalDue),
             (_, Move::Placement { point }) => self.placement_problem_with(Stone {
                 color,
@@ -204,6 +216,14 @@ impl Replay {
             board: self.board.after(stone),
             next_color: stone.color.opponent(),
         }
+    }
+}
+
+/// Every Dispute gives Black the next Turn, since White always passes last.
+fn color_after(next_move: &Move, color: Color) -> Color {
+    match next_move {
+        Move::Dispute => Color::Black,
+        _ => color.opponent(),
     }
 }
 
@@ -404,8 +424,7 @@ pub fn check_move(
     game_record: &GameRecord,
     next_move: &Move,
 ) -> Result<Option<MoveProblem>, CorruptGameRecord> {
-    let color = Color::to_move_after(game_record.moves.len());
-    Ok(Replay::of(game_record)?.problem_with(next_move, color))
+    Ok(Replay::of(game_record)?.problem_with(next_move))
 }
 
 /// Reports how the Game ended, or `None` while it goes on.
@@ -460,4 +479,15 @@ pub fn captures(game_record: &GameRecord) -> Result<Captures, CorruptGameRecord>
 
 fn board_after(game_record: &GameRecord) -> Result<Board, CorruptGameRecord> {
     Ok(Replay::of(game_record)?.board)
+}
+
+/// Reports whose Turn it is. Turns alternate, except that every Dispute
+/// gives Black the next Turn, as AGA Rule 10 resumes play with the opponent
+/// of the last Player to pass.
+///
+/// # Errors
+///
+/// Fails when the Game Record contains an illegal move.
+pub fn color_to_move(game_record: &GameRecord) -> Result<Color, CorruptGameRecord> {
+    Ok(Replay::of(game_record)?.next_color)
 }

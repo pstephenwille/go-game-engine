@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Decides which Move is due once both Players have passed, and whether a Dead Stone Proposal, Acceptance or Dispute is legal, following AGA Rules 9 and 10.
+Decides which Move is due once both Players have passed, and whether a Dead Stone Proposal, Acceptance or Dispute is legal, following AGA Rules 9 and 10 and the procedure recommended under Rule 10.
 
 ## Requirements
 
@@ -44,14 +44,39 @@ A Dead Stone Proposal SHALL be legal only when one is due, and only when each ca
 - **WHEN** a candidate is off the Board, holds no Stone, or holds a Black Stone
 - **THEN** it is reported as `point-off-board`, `point-empty` or `own-stone`
 
-### Requirement: Answer a Dead Stone Proposal
+### Requirement: Answer the other Player's candidates
 
-While a Dead Stone Proposal awaits an answer, an Acceptance or a Dispute SHALL be legal, and a Placement, Pass or proposal SHALL be reported as `answer-due`. At any other time an Acceptance or a Dispute SHALL be reported as `no-dead-stone-proposal`.
+While a Dead Stone Proposal awaits White's answer, an Acceptance or a Dispute SHALL be legal. White's Acceptance MAY identify Black Stones as its own candidates, checked as a proposal's are, and Black SHALL then answer them with an Acceptance or a Dispute. While either answer is due, a Placement, Pass or proposal SHALL be reported as `answer-due`. At any other time an Acceptance or a Dispute SHALL be reported as `no-candidates-to-answer`.
 
-#### Scenario: Dispute continues the Game
+#### Scenario: White's Dispute continues the Game
 
 - **WHEN** White disputes
-- **THEN** no Move is due, it is Black's turn, and the Stones stay on the Board
+- **THEN** no Move is due, it is Black's Turn, and the Stones stay on the Board
+
+#### Scenario: White's Acceptance identifies Black Stones
+
+- **WHEN** White accepts and identifies a Point holding a Black Stone
+- **THEN** an answer is due, and it is Black's Turn
+
+#### Scenario: White identifies a bad candidate
+
+- **WHEN** a candidate of White's Acceptance is off the Board, holds no Stone, or holds a White Stone
+- **THEN** it is reported as `point-off-board`, `point-empty` or `own-stone`
+
+#### Scenario: Black's Acceptance ends the Game
+
+- **WHEN** Black accepts White's candidates
+- **THEN** the Game has ended by `acceptance`
+
+#### Scenario: Black's Dispute gives Black the next Turn
+
+- **WHEN** Black disputes White's candidates
+- **THEN** no Move is due, it is Black's Turn again, and every Stone stays on the Board, including those White accepted
+
+#### Scenario: Black's Acceptance identifies Stones
+
+- **WHEN** Black's Acceptance identifies any Point
+- **THEN** it is reported as `candidates-not-allowed`
 
 #### Scenario: White passes instead of answering
 
@@ -60,12 +85,12 @@ While a Dead Stone Proposal awaits an answer, an Acceptance or a Dispute SHALL b
 
 #### Scenario: Nothing to answer
 
-- **WHEN** White accepts with no proposal awaiting an answer
-- **THEN** it is reported as `no-dead-stone-proposal`
+- **WHEN** White accepts with no candidates awaiting an answer
+- **THEN** it is reported as `no-candidates-to-answer`
 
 ### Requirement: Allow one agreement attempt
 
-After a Dispute, two consecutive Passes SHALL end the Game, and no further Dead Stone Proposal SHALL be due.
+After a Dispute, both Players passing in the same Round SHALL end the Game, and no further Dead Stone Proposal SHALL be due.
 
 #### Scenario: Passes after a Dispute
 
@@ -74,7 +99,7 @@ After a Dispute, two consecutive Passes SHALL end the Game, and no further Dead 
 
 ### Requirement: Resign while an agreement Move is due
 
-A Resignation SHALL stay legal while a Dead Stone Proposal or its answer is due.
+A Resignation SHALL stay legal while a Dead Stone Proposal or either answer is due.
 
 #### Scenario: Black resigns instead of proposing
 
@@ -102,4 +127,4 @@ A Game Record SHALL be an error naming the move number when a recorded Dead Ston
 #### Scenario: Recorded Acceptance with nothing to answer
 
 - **WHEN** a Game Record has an Acceptance right after a Placement
-- **THEN** the engine fails, naming that move's number and `no-dead-stone-proposal`
+- **THEN** the engine fails, naming that move's number and `no-candidates-to-answer`

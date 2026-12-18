@@ -70,7 +70,7 @@ The engine SHALL report the Player with the higher score as the winner, and by h
 
 ### Requirement: Remove Dead Stones before scoring
 
-After an Acceptance, the candidates of the Dead Stone Proposal, each with every Stone connected to it, SHALL be removed before Area Scoring and reported as the Dead Stones.
+When the last candidates are accepted, the candidates of the Dead Stone Proposal and of White's Acceptance, each with every Stone connected to it, SHALL be removed before Area Scoring and reported as the Dead Stones.
 
 #### Scenario: Accepted Dead Stone inside a wall
 
@@ -85,4 +85,14 @@ After an Acceptance, the candidates of the Dead Stone Proposal, each with every 
 #### Scenario: Disputed proposal
 
 - **WHEN** White disputes the proposal
+- **THEN** no Stones are removed and none are reported
+
+#### Scenario: Both Players' candidates accepted
+
+- **WHEN** White accepts the proposal and identifies a Black Stone, and Black accepts
+- **THEN** the proposal's White Stone and White's Black Stone are both removed and reported
+
+#### Scenario: White's candidates disputed
+
+- **WHEN** White accepts the proposal and identifies a Black Stone, and Black disputes
 - **THEN** no Stones are removed and none are reported
