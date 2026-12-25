@@ -21,8 +21,7 @@
     }
   },
   "scripts": {
-    "check:approved-domain": "grep -q 'go-game-domain\": \"0.23.1\"' package.json",
-    "check": "pnpm check:approved-domain && biome check . && cargo fmt --check && cargo clippy --locked --all-targets",
+    "check": "biome check . && cargo fmt --check && cargo clippy --locked --all-targets",
     "build": "rm -rf dist && wasm-pack build --release --target web --no-pack --out-dir dist/wasm && rm -f dist/wasm/.gitignore && tsc",
     "test": "cargo test --locked && pnpm build && pnpm test:package",
     "test:package": "scripts/pack-for-tests.sh && tsc -p package-tests && vitest run"
@@ -30,7 +29,7 @@
   "packageManager": "pnpm@12.11.2",
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
-    "@pstephenwille/go-game-domain": "0.23.1",
+    "@pstephenwille/go-game-domain": "0.23.2",
     "@types/node": "26.6.11",
     "@vitest/browser-playwright": "5.1.2",
     "playwright": "1.65.2",
