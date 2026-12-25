@@ -1,8 +1,11 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Deserialize)]
-#[serde(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct GameRecord {
+    pub game_id: Option<String>,
+    pub black_player_id: Option<String>,
+    pub white_player_id: Option<String>,
     pub board_size: u8,
     pub moves: Vec<Move>,
 }
