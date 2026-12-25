@@ -170,8 +170,8 @@ importers:
         specifier: 2.6.10
         version: 2.6.10
       '@pstephenwille/go-game-domain':
-        specifier: 0.19.5
-        version: 0.19.5
+        specifier: 0.23.2
+        version: 0.23.2
       '@types/node':
         specifier: 26.6.11
         version: 26.6.11
@@ -281,8 +281,8 @@ packages:
   '@polka/url@1.0.0-next.29':
     resolution: {integrity: sha512-wwQAWhWSuHaag8c4q/KN/vCoeOJYshAIvMQwD4GpSb3OiZklFfvAgmj0VCBBImRpuF/aFgIRzllXlVX93Jevww==}
 
-  '@pstephenwille/go-game-domain@0.19.5':
-    resolution: {integrity: sha512-6hSDZ0Yt3T0Yrm+3TzdSCFANohGoUWE5W0d+idx9lQl7iqvXIj7PuOVpSLYCKDpVVu7/ca8osvW94rlDeKs91g==, tarball: https://npm.pkg.github.com/download/@pstephenwille/go-game-domain/0.19.5/79f4727ae163cf09500010799264515a97735f1e}
+  '@pstephenwille/go-game-domain@0.23.2':
+    resolution: {integrity: sha512-WyZYUtu38oQPRNI3UEsw9qr3qFrktYiCUhupE5rqdx693/KBJfY7fdyfv558l8rt9oJJhGiXGoUXhVtscK4+QA==, tarball: https://npm.pkg.github.com/download/@pstephenwille/go-game-domain/0.23.2/c755f383abfc3880782e54e9a10559f4b2beef46}
 
   '@rolldown/binding-android-arm-eabi@1.4.0':
     resolution: {integrity: sha512-XvouOmCwiV6erLhn4u3gtzT3RE/tXmtG+0HS4r7t1sbUmSLzK4ZUsi8/dexfb/jGEgmjdh+9vWjsOz6pjpHw0Q==}
@@ -930,7 +930,7 @@ snapshots:
 
   '@polka/url@1.0.0-next.29': {}
 
-  '@pstephenwille/go-game-domain@0.19.5': {}
+  '@pstephenwille/go-game-domain@0.23.2': {}
 
   '@rolldown/binding-android-arm-eabi@1.4.0':
     optional: true
