@@ -77,14 +77,8 @@ fn every_move_in_the_domain_fixtures_is_legal() {
     for fixture in fixtures {
         let game_record: GameRecord = serde_json::from_str(&read(&fixture)).unwrap();
         let mut replayed = GameRecord {
-            game_id: None,
-            black_player_id: None,
-            white_player_id: None,
             board_size: game_record.board_size,
-            started_at: None,
             moves: Vec::new(),
-            winner: None,
-            scores: None,
         };
         for next_move in game_record.moves {
             let problem = check_move(&replayed, &next_move).unwrap();
