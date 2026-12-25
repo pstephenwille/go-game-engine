@@ -22,4 +22,4 @@ Terms, decisions and contracts come from `@pstephenwille/go-game-domain`. For a 
 - Placement cases go in `test-cases/`, which the Rust and package tests share.
 - `npm/` holds the loaders and public types. Changing what they export changes a contract: raise the `version` in `package.json`, since a merge to `main` publishes only new versions.
 - Rules only: no network, storage or clock.
-- A domain change goes through a pull request to `go-game-domain`, then a version upgrade here.
+- A domain change goes through a pull request to `go-game-domain`. Publishing it starts the upgrade here: `upgrade-shared-packages.yml` merges it if the checks pass, and opens an issue if they don't.
