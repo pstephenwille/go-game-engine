@@ -15,3 +15,5 @@ pub use game_record::{GameRecord, Move, Point};
 pub use score::{ColorScore, Score, score};
 pub use stage::DueMove;
 pub use stone::{Color, Stone};
+
+pub use score::is_close_game;
