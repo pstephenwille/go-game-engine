@@ -54,7 +54,12 @@ pub fn score(game_record: &GameRecord) -> Result<Score, CorruptGameRecord> {
         board, dead_stones, ..
     } = Replay::of(game_record)?;
     let black = ColorScore::on(&board, Color::Black, 0.0);
-    let white = ColorScore::on(&board, Color::White, KOMI);
+    let komi = if game_record.board_size < 5 {
+        0.5
+    } else {
+        KOMI
+    };
+    let white = ColorScore::on(&board, Color::White, komi);
     let winner = if black.total > white.total {
         Color::Black
     } else {
