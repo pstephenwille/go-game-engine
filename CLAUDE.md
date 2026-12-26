@@ -13,6 +13,7 @@ Checks the rules of Go for the Gameplay context. One Rust crate, built to WebAss
 - Lint: `pnpm check`
 - Test: `pnpm test` runs the Rust tests, then tests the packed package in Node and Chromium. `cargo test` alone is quicker while working on a rule.
 - Mutation check: before pushing a change to `src/`, run `node ../go-game-org-ai/mutation-checks/src/check-changed-mutants-cli.ts` with `cargo-mutants` installed (`../go-game-org-ai/scripts/install-cargo-mutants.sh <dir>`). CI runs it too, and blocks the merge if the tests miss a deliberate break in a line you changed. Add a test, or an exception with its reason to `mutation-testing.json` if the break makes no difference (go-game-org-ai ADR 0004).
+- Unfinished work: a skipped test, or a function marked `Unfinished: <url>`, may merge only with the full URL of an open issue in a block comment directly above it.
 
 ## Domain
 
