@@ -34,7 +34,7 @@ jobs:
         run: pnpm exec playwright install --with-deps --only-shell chromium
       - run: shellcheck scripts/*.sh
       - run: pnpm check
-      - uses: pstephenwille/go-game-org-ai/actions/check-unfinished-work@unfinished-work-needs-a-ticket
+      - uses: pstephenwille/go-game-org-ai/actions/check-unfinished-work@v0.8.0
       - run: pnpm test
       - uses: actions/upload-artifact@v4
         with:
@@ -66,4 +66,4 @@ jobs:
           echo "$RUNNER_TEMP/wasm-pack" >> "$GITHUB_PATH"
       - name: Install Chromium
         run: pnpm exec playwright install --with-deps --only-shell chromium
-      - uses: pstephenwille/go-game-org-ai/actions/check-changed-mutants@unfinished-work-needs-a-ticket
+      - uses: pstephenwille/go-game-org-ai/actions/check-changed-mutants@v0.8.0
