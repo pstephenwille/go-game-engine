@@ -34,7 +34,7 @@ impl ColorScore {
             clippy::cast_precision_loss,
             reason = "a Board has far too few Points to lose any"
         )]
-        let area = (stones + surrounded_points.len()) as f64;
+        let area = (surrounded_points.len() + stones) as f64;
         Self {
             stones,
             surrounded_points,
