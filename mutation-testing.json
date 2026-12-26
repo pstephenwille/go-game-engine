@@ -1,0 +1,14 @@
+{
+  "testedByCommand": {
+    "files": ["src/bindings.rs"],
+    "command": "pnpm build && pnpm test:package"
+  },
+  "exceptions": [
+    {
+      "file": "src/score.rs",
+      "line": "let winner = if black.total > white.total {",
+      "mutation": "replace > with >= in score",
+      "reason": "The totals are never equal, because White's includes a Komi of 7.5."
+    }
+  ]
+}

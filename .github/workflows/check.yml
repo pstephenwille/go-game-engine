@@ -40,3 +40,29 @@ jobs:
           name: package
           path: go-game-engine.tgz
           if-no-files-found: error
+
+  changed-mutants:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://npm.pkg.github.com
+          scope: "@pstephenwille"
+      - run: pnpm install --frozen-lockfile
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Install Rust
+        run: rustup toolchain install
+      - name: Install wasm-pack
+        run: |
+          scripts/install-wasm-pack.sh "$RUNNER_TEMP/wasm-pack"
+          echo "$RUNNER_TEMP/wasm-pack" >> "$GITHUB_PATH"
+      - name: Install Chromium
+        run: pnpm exec playwright install --with-deps --only-shell chromium
+      - uses: pstephenwille/go-game-org-ai/actions/check-changed-mutants@v0.7.0
