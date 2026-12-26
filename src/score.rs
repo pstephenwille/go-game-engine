@@ -69,3 +69,8 @@ pub fn score(game_record: &GameRecord) -> Result<Score, CorruptGameRecord> {
         dead_stones: dead_stones.into_iter().map(|stone| stone.point).collect(),
     })
 }
+
+#[must_use]
+pub fn is_close_game(margin: f64) -> bool {
+    margin < 2.0
+}
