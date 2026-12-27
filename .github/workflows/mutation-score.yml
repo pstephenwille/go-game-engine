@@ -36,7 +36,7 @@ jobs:
           scripts/install-wasm-pack.sh "$RUNNER_TEMP/wasm-pack"
           echo "$RUNNER_TEMP/wasm-pack" >> "$GITHUB_PATH"
       - name: Install Chromium
-        run: pnpm exec playwright install --with-deps --only-shell chromium
+        run: pnpm exec playwright install --only-shell chromium
       - uses: pstephenwille/go-game-org-ai/actions/measure-mutation-score@v0.12.0
 
   publish:

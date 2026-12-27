@@ -31,7 +31,7 @@ jobs:
           scripts/install-wasm-pack.sh "$RUNNER_TEMP/wasm-pack"
           echo "$RUNNER_TEMP/wasm-pack" >> "$GITHUB_PATH"
       - name: Install Chromium
-        run: pnpm exec playwright install --with-deps --only-shell chromium
+        run: pnpm exec playwright install --only-shell chromium
       - run: shellcheck scripts/*.sh
       - run: pnpm check
       - uses: pstephenwille/go-game-org-ai/actions/check-unfinished-work@v0.8.0
@@ -65,5 +65,5 @@ jobs:
           scripts/install-wasm-pack.sh "$RUNNER_TEMP/wasm-pack"
           echo "$RUNNER_TEMP/wasm-pack" >> "$GITHUB_PATH"
       - name: Install Chromium
-        run: pnpm exec playwright install --with-deps --only-shell chromium
+        run: pnpm exec playwright install --only-shell chromium
       - uses: pstephenwille/go-game-org-ai/actions/check-changed-mutants@v0.8.0
