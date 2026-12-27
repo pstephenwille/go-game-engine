@@ -24,6 +24,8 @@
     "check": "biome check . && cargo fmt --check && cargo clippy --locked --all-targets",
     "build": "rm -rf dist && wasm-pack build --release --target web --no-pack --out-dir dist/wasm && rm -f dist/wasm/.gitignore && tsc",
     "test": "cargo test --locked && pnpm build && pnpm test:package",
+    "test:mutations": "node ../go-game-org-ai/mutation-checks/src/check-changed-mutants-cli.ts",
+    "test:mutations:all": "mkdir -p node_modules/.cache && rm -f node_modules/.cache/mutation-results.json && node ../go-game-org-ai/mutation-checks/src/measure-mutation-score-cli.ts node_modules/.cache/mutation-score.json node_modules/.cache/mutation-results.json",
     "test:package": "scripts/pack-for-tests.sh && tsc -p package-tests && vitest run"
   },
   "packageManager": "pnpm@12.11.2",
